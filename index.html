@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Beautiful Love ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;text-align:center;
+ font-family:Georgia,serif;
+ color:#713c53;
+ background:linear-gradient(135deg,#fff0f5,#fff,#ffe4ed);
+ min-height:100vh;overflow-x:hidden;
+}
+section{display:none;padding:65px 22px;min-height:100vh;
+ flex-direction:column;justify-content:center;align-items:center}
+section.active{display:flex}
+h1{color:#bd6689;font-size:34px}
+h2{color:#bd6689}
+p{font-size:19px;line-height:1.8;max-width:550px}
+button{
+ background:linear-gradient(120deg,#d88ba8,#bd6689);
+ color:white;border:0;border-radius:30px;
+ padding:15px 27px;font-size:17px;
+ margin:12px;cursor:pointer;
+ box-shadow:0 5px 15px #d99bb866;
+}
+.heart{font-size:65px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.2)}}
+@keyframes float{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.floating{
+ position:fixed;bottom:-30px;animation:float 7s linear infinite;
+ pointer-events:none;z-index:0
+}
+.card{
+ background:#ffffffc9;border:1px solid #edc5d4;
+ border-radius:22px;padding:27px;
+ max-width:550px;width:100%;
+ box-shadow:0 8px 30px #c77c9630;
+}
+.small{font-size:15px;color:#a56c82}
+</style>
+</head>
+<body>
+
+<section class="active" id="s1">
+ <div class="heart">❤️</div>
+ <h1>Hey, Beautiful!</h1>
+ <p>Someone has prepared a little surprise for you.</p>
+ <p>Are you ready to open it?</p>
+ <button onclick="next(2)">Open Your Surprise 💌</button>
+</section>
+
+<section id="s2">
+ <div class="heart">💌</div>
+ <div class="card">
+  <h1>A Letter For You</h1>
+  <p>My Sweetheart,</p>
+  <p>You are one of the most beautiful parts of my life. I may not always have the perfect words, but I hope you always feel how special you are to me.</p>
+  <p>Today, I want to remind you how much you mean to me.</p>
+ </div>
+ <button onclick="next(3)">Continue, My Love ❤️</button>
+</section>
+
+<section id="s3">
+ <div class="heart">🌹</div>
+ <h1>Our Beautiful Memories</h1>
+ <div class="card">
+  <p>Every moment becomes special when I share it with you.</p>
+  <p>Every smile, every conversation, every little memory has a place in my heart.</p>
+  <p>And I hope we create thousands more together.</p>
+  <p class="small">Our personal photo gallery will be added here.</p>
+ </div>
+ <button onclick="next(4)">One More Surprise 🌸</button>
+</section>
+
+<section id="s4">
+ <div class="heart">🎂</div>
+ <h1>Happy Birthday!</h1>
+ <div class="card">
+  <h2>To My Beautiful Wife ❤️</h2>
+  <p>May your life always be filled with happiness, beautiful moments, endless smiles and all the love your heart deserves.</p>
+  <p>Today is your special day, but having you in my life is my everyday blessing.</p>
+ </div>
+ <button onclick="next(5)">My Final Surprise 💝</button>
+</section>
+
+<section id="s5">
+ <div class="heart">💖</div>
+ <h1>One Last Thing...</h1>
+ <div class="card">
+  <h2>You Are My Forever</h2>
+  <p>No matter how many birthdays pass, I want to celebrate every single one with you.</p>
+  <p>I don't promise a perfect life, but I promise to keep choosing you, loving you and making memories with you.</p>
+  <h2>Happy Birthday, My Love! ❤️</h2>
+  <p>Forever Yours 🌹</p>
+ </div>
+ <button onclick="next(1)">Read Again ❤️</button>
+</section>
+
+<script>
+function next(n){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.getElementById("s"+n).classList.add("active");
+ window.scrollTo(0,0);
+}
+function heart(){
+ const h=document.createElement("div");
+ h.className="floating";
+ h.textContent=["❤️","💕","🌸","💗"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"%";
+ h.style.fontSize=(15+Math.random()*20)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+setInterval(heart,700);
+</script>
+</body>
+</html>

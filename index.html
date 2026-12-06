@@ -293,17 +293,47 @@ footer {
     Open Your Surprise 💌
   </button>
 </section>
-
+  
 <section id="welcome">
   <h2>My Sweetheart ❤️</h2>
+
   <div class="memory">
-    <p>
-      Every moment with you is a beautiful memory.
-      I am so lucky to have you in my life.
-      You are my happiness, my peace and my forever.
-    </p>
-    <p>Forever yours, with all my love. 💕</p>
+    <p>A special letter is waiting for you...</p>
+
+    <button onclick="openLetter()" id="envelope">
+      💌 Open Your Love Letter
+    </button>
+
+    <div id="loveLetter" style="display:none;">
+      <h2>To My Beautiful Wifey ❤️</h2>
+
+      <p>
+        My love, you are the most beautiful gift
+        life has given me. Every smile of yours
+        makes my world brighter.
+      </p>
+
+      <p>
+        I wish I could hold your hand every day
+        and remind you how much you mean to me.
+        You are my happiness, my peace and my forever.
+      </p>
+
+      <p>
+        Happy Birthday, My Sweetheart! 💕
+        I love you endlessly. ❤️
+      </p>
+    </div>
   </div>
+</section>
+
+<script>
+function openLetter() {
+  document.getElementById("loveLetter").style.display = "block";
+  document.getElementById("envelope").style.display = "none";
+}
+</script>
+
 </section>
 
 <section id="gallery">

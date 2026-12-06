@@ -129,53 +129,138 @@ footer {
 
 <body>
   
-<!-- OUR BEAUTIFUL Memories --!
-<section id="gallery" style="
-  padding: 50px 15px;
-  background: linear-gradient(135deg,#ffe4ed,#fff0f5);
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(135deg, #ffe1ec, #fff0f5, #f8c8dc);
+  color: #8b3155;
   text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 65px 18px;
+  min-height: 75vh;
+}
+
+h1 {
+  font-size: 35px;
+  margin-bottom: 20px;
+  color: #c02660;
+}
+
+h2 {
+  margin-bottom: 25px;
   color: #b83265;
-">
-  <h2>Our Beautiful Memories ❤️</h2>
+}
 
-  <p>Every picture tells a beautiful story of us.</p>
+p {
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 650px;
+  margin: 15px auto;
+}
 
-  <div style="
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:15px;
-    max-width:650px;
-    margin:30px auto;
-  ">
+button {
+  background: #d63375;
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 15px;
+  cursor: pointer;
+}
 
-    <div style="background:white;padding:8px;border-radius:12px;">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+1"
-      style="width:100%;border-radius:8px;" alt="Memory 1">
-      <p>My favourite moment ❤️</p>
-    </div>
+button:hover {
+  background: #a91d55;
+}
 
-    <div style="background:white;padding:8px;border-radius:12px;">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+2"
-      style="width:100%;border-radius:8px;" alt="Memory 2">
-      <p>My favourite person 💕</p>
-    </div>
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
 
-    <div style="background:white;padding:8px;border-radius:12px;">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+3"
-      style="width:100%;border-radius:8px;" alt="Memory 3">
-      <p>Forever together 🌹</p>
-    </div>
+.heart {
+  font-size: 65px;
+  animation: heartbeat 1.2s infinite;
+}
 
-    <div style="background:white;padding:8px;border-radius:12px;">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+4"
-      style="width:100%;border-radius:8px;" alt="Memory 4">
-      <p>My sweetest memory 💗</p>
-    </div>
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
 
-  </div>
-</section>
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  max-width: 750px;
+  margin: 25px auto;
+}
 
-  
+.photo {
+  background: white;
+  padding: 9px 9px 20px;
+  border-radius: 12px;
+  box-shadow: 0 5px 18px #b65b7c55;
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+.photo p {
+  font-size: 14px;
+  margin: 10px 0 0;
+}
+
+.memory {
+  background: #ffffff88;
+  border-radius: 20px;
+  padding: 25px;
+  max-width: 650px;
+  margin: 20px auto;
+}
+
+footer {
+  padding: 30px;
+  background: #f4b8d0;
+}
+
+@media(max-width: 400px) {
+  .photo img { height: 145px; }
+}
+</style>
+</head>
+
+<body>
+
 <section class="hero">
   <div class="heart">❤️</div>
   <h1>Happy Birthday, My Wifey!</h1>
@@ -207,25 +292,23 @@ footer {
 
   <div class="gallery">
 
-    <!-- Replace these image links with your photo links -->
-
     <div class="photo">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+1" alt="Memory 1">
+      <img src="IMG_20250510_195616_185.jpg" alt="Memory 1">
       <p>My favourite moment ❤️</p>
     </div>
 
     <div class="photo">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+2" alt="Memory 2">
+      <img src="Snapchat-1629954542.jpg" alt="Memory 2">
       <p>My favourite person 💕</p>
     </div>
 
     <div class="photo">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+3" alt="Memory 3">
+      <img src="1708615287929.jpg" alt="Memory 3">
       <p>Us, always together 🌹</p>
     </div>
 
     <div class="photo">
-      <img src="https://placehold.co/400x400/f8c8dc/8b3155?text=Our+Memory+4" alt="Memory 4">
+      <img src="Snapchat-1620013703.jpg" alt="Memory 4">
       <p>Forever memories 💖</p>
     </div>
 
@@ -257,3 +340,4 @@ footer {
 
 </body>
 </html>
+

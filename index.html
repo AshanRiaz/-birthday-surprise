@@ -128,8 +128,29 @@ footer {
 
 <body>
   
+<audio id="bgMusic" loop>
+  <source src="Alfaaz_-_Official_Video____Original_Audio____Hamza_Malik_x_Zain_Zohaib(128k).mp3" type="audio/mpeg">
+</audio>
 
+<button onclick="toggleMusic()" id="musicBtn">
+  🎵 Play Our Song
+</button>
 
+<script>
+function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("musicBtn");
+
+  if (music.paused) {
+    music.play();
+    btn.innerHTML = "⏸ Pause Our Song";
+  } else {
+    music.pause();
+    btn.innerHTML = "🎵 Play Our Song";
+  }
+}
+</script>
+  
 <!DOCTYPE html>
 <html lang="en">
 <head>

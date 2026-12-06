@@ -555,6 +555,18 @@ function restartStory() {
   showPage(1);
 }
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://vgrmhylvxspugrkbwoma.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_zMsDeHNpQrn1jt5TXngktQ_RYupCuJX";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 
 </body>
 </html>

@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday My Love ❤️</title>
+<title>Ashan ❤️ Laiba | Happy Birthday</title>
 
 <style>
 * {
@@ -18,52 +18,45 @@ body {
   background: linear-gradient(135deg, #ffe1ec, #fff0f5, #f8c8dc);
   color: #8b3155;
   text-align: center;
+  min-height: 100vh;
   overflow-x: hidden;
 }
 
-section {
-  padding: 65px 18px;
-  min-height: 75vh;
+.page {
+  display: none;
+  min-height: 100vh;
+  padding: 35px 18px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: fadeIn 0.7s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 h1 {
-  font-size: 35px;
-  margin-bottom: 20px;
   color: #c02660;
+  font-size: 34px;
+  margin: 15px 0;
 }
 
 h2 {
-  margin-bottom: 25px;
   color: #b83265;
+  margin-bottom: 18px;
+}
 
 p {
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.8;
-  max-width: 650px;
-  margin: 15px auto;
-}
-
-button {
-  background: #d63375;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 30px;
-  font-size: 16px;
-  margin: 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #a91d55;
-}
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  margin: 12px auto;
+  max-width: 600px;
 }
 
 .heart {
@@ -75,319 +68,421 @@ button:hover {
   50% { transform: scale(1.2); }
 }
 
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  max-width: 750px;
-  margin: 25px auto;
+.card {
+  background: #ffffffc9;
+  border: 2px solid #f3b2cc;
+  border-radius: 24px;
+  padding: 25px 20px;
+  max-width: 570px;
+  width: 100%;
+  margin: 18px auto;
+  box-shadow: 0 8px 25px #b65b7c33;
+}
+
+.envelope {
+  font-size: 85px;
+  cursor: pointer;
+  margin: 20px;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+button {
+  background: linear-gradient(135deg, #d63375, #b83265);
+  color: white;
+  border: none;
+  padding: 14px 23px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 10px 5px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #b8326544;
+}
+
+button:hover {
+  transform: scale(1.04);
+}
+
+.music-button {
+  background: #a52c61;
+  margin-top: 20px;
+}
+
+.navigation {
+  margin-top: 22px;
 }
 
 .photo {
+  width: 100%;
+  max-width: 430px;
   background: white;
-  padding: 9px 9px 20px;
-  border-radius: 12px;
-  box-shadow: 0 5px 18px #b65b7c55;
-  transform: rotate(-2deg);
-}
-
-.photo:nth-child(even) {
-  transform: rotate(2deg);
+  padding: 10px 10px 18px;
+  border-radius: 15px;
+  box-shadow: 0 7px 22px #b65b7c55;
+  transform: rotate(-1deg);
+  margin: 20px auto;
 }
 
 .photo img {
   width: 100%;
-  height: 190px;
+  height: 340px;
   object-fit: cover;
-  border-radius: 7px;
+  border-radius: 9px;
 }
 
-.photo p {
-  font-size: 14px;
-  margin: 10px 0 0;
+.photo-caption {
+  font-size: 16px;
+  margin-top: 12px;
 }
 
-.memory {
-  background: #ffffff88;
-  border-radius: 20px;
-  padding: 25px;
-  max-width: 650px;
-  margin: 20px auto;
+.small-heart {
+  color: #d63375;
+  font-size: 25px;
+  margin: 8px;
+}
+
+.final-message {
+  font-size: 20px;
+  color: #b83265;
+  font-weight: bold;
 }
 
 footer {
-  padding: 30px;
-  background: #f4b8d0;
+  margin-top: 20px;
+  color: #9c4165;
+  font-size: 14px;
+}
+
+#loveLetter {
+  display: none;
+  animation: fadeIn 1s ease;
+}
+
+#letterButton {
+  background: #c02660;
+}
+
+.progress {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  font-size: 12px;
+  color: #a52c61;
+  z-index: 10;
 }
 
 @media(max-width: 400px) {
-  .photo img { height: 145px; }
+  h1 { font-size: 29px; }
+  .photo img { height: 260px; }
+  p { font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
-  
+
 <audio id="bgMusic" loop>
   <source src="Alfaaz_-_Official_Video____Original_Audio____Hamza_Malik_x_Zain_Zohaib(128k).mp3" type="audio/mpeg">
 </audio>
 
-<button onclick="toggleMusic()" id="musicBtn">
-  🎵 Play Our Song
-</button>
+<div class="progress" id="progress">Our Love Story ❤️</div>
 
-<script>
-function toggleMusic() {
-  const music = document.getElementById("bgMusic");
-  const btn = document.getElementById("musicBtn");
-
-  if (music.paused) {
-    music.play();
-    btn.innerHTML = "⏸ Pause Our Song";
-  } else {
-    music.pause();
-    btn.innerHTML = "🎵 Play Our Song";
-  }
-}
-</script>
-  
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday My Love ❤️</title>
-
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-body {
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #ffe1ec, #fff0f5, #f8c8dc);
-  color: #8b3155;
-  text-align: center;
-  overflow-x: hidden;
-}
-
-section {
-  padding: 65px 18px;
-  min-height: 75vh;
-}
-
-h1 {
-  font-size: 35px;
-  margin-bottom: 20px;
-  color: #c02660;
-}
-
-h2 {
-  margin-bottom: 25px;
-  color: #b83265;
-}
-
-p {
-  font-size: 18px;
-  line-height: 1.8;
-  max-width: 650px;
-  margin: 15px auto;
-}
-
-button {
-  background: #d63375;
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 30px;
-  font-size: 16px;
-  margin: 15px;
-  cursor: pointer;
-}
-
-button:hover {
-  background: #a91d55;
-}
-
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-.heart {
-  font-size: 65px;
-  animation: heartbeat 1.2s infinite;
-}
-
-@keyframes heartbeat {
-  50% { transform: scale(1.2); }
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 15px;
-  max-width: 750px;
-  margin: 25px auto;
-}
-
-.photo {
-  background: white;
-  padding: 9px 9px 20px;
-  border-radius: 12px;
-  box-shadow: 0 5px 18px #b65b7c55;
-  transform: rotate(-2deg);
-}
-
-.photo:nth-child(even) {
-  transform: rotate(2deg);
-}
-
-.photo img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  border-radius: 7px;
-}
-
-.photo p {
-  font-size: 14px;
-  margin: 10px 0 0;
-}
-
-.memory {
-  background: #ffffff88;
-  border-radius: 20px;
-  padding: 25px;
-  max-width: 650px;
-  margin: 20px auto;
-}
-
-footer {
-  padding: 30px;
-  background: #f4b8d0;
-}
-
-@media(max-width: 400px) {
-  .photo img { height: 145px; }
-}
-</style>
-</head>
-
-<body>
-
-<section class="hero">
+<!-- PAGE 1: WELCOME -->
+<section class="page active" id="page1">
   <div class="heart">❤️</div>
-  <h1>Happy Birthday, My Wifey!</h1>
-  <p>
-    To the most beautiful part of my life,
-    today is all about you.
-    You make my world brighter every day.
-  </p>
-  <button onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
+  <h1>Happy Birthday, Laiba!</h1>
+
+  <div class="card">
+    <h2>My Beautiful Wifey 💕</h2>
+    <p>
+      Today is not just your birthday.
+      It is the day the world received someone
+      who makes my world more beautiful.
+    </p>
+    <p class="final-message">Ashan ❤️ Laiba</p>
+  </div>
+
+  <p>A little surprise, made with all my love.</p>
+
+  <button class="music-button" onclick="toggleMusic()" id="musicBtn">
+    🎵 Play Our Song
+  </button>
+
+  <button onclick="nextPage()">
     Open Your Surprise 💌
   </button>
 </section>
-  
-<section id="welcome">
-  <h2>My Sweetheart ❤️</h2>
 
-  <div class="memory">
-    <p>A special letter is waiting for you...</p>
+<!-- PAGE 2: LOVE LETTER -->
+<section class="page" id="page2">
+  <h2>A Letter From My Heart 💌</h2>
 
-    <button onclick="openLetter()" id="envelope">
-      💌 Open Your Love Letter
+  <div class="card">
+    <div class="envelope" onclick="openLetter()">💌</div>
+
+    <button id="letterButton" onclick="openLetter()">
+      Open My Love Letter
     </button>
 
-    <div id="loveLetter" style="display:none;">
-      <h2>To My Beautiful Wifey ❤️</h2>
+    <div id="loveLetter">
+      <h2>My Dearest Laiba ❤️</h2>
 
       <p>
-        My love, you are the most beautiful gift
-        life has given me. Every smile of yours
-        makes my world brighter.
+        I don't know how to explain how special you are to me.
+        You came into my life and made ordinary moments
+        feel extraordinary.
       </p>
 
       <p>
-        I wish I could hold your hand every day
-        and remind you how much you mean to me.
-        You are my happiness, my peace and my forever.
+        Your smile is my favourite sight.
+        Your happiness means everything to me.
+        Even on difficult days, having you in my life
+        makes everything feel better.
       </p>
 
       <p>
-        Happy Birthday, My Sweetheart! 💕
-        I love you endlessly. ❤️
+        I may not be perfect, but my love for you is real.
+        I want to keep making memories with you,
+        holding your hand and choosing you every day.
+      </p>
+
+      <p class="final-message">
+        Forever yours,<br>
+        Your Ashan ❤️
       </p>
     </div>
   </div>
+
+  <div class="navigation">
+    <button onclick="previousPage()">← Back</button>
+    <button onclick="nextPage()">Next Memory →</button>
+  </div>
+</section>
+
+<!-- PAGE 3: MEMORY 1 -->
+<section class="page" id="page3">
+  <h2>Memory No. 1 🌹</h2>
+
+  <div class="photo">
+    <img src="IMG_20250510_195616_185.jpg" alt="Our first memory">
+    <p class="photo-caption">My favourite moment ❤️</p>
+  </div>
+
+  <div class="card">
+    <p>
+      Some moments become memories,
+      and some memories become a part of our hearts.
+      This picture will always remind me of us.
+    </p>
+    <div class="small-heart">♥</div>
+  </div>
+
+  <div class="navigation">
+    <button onclick="previousPage()">← Back</button>
+    <button onclick="nextPage()">Next Memory →</button>
+  </div>
+</section>
+
+<!-- PAGE 4: MEMORY 2 -->
+<section class="page" id="page4">
+  <h2>Memory No. 2 💕</h2>
+
+  <div class="photo">
+    <img src="Snapchat-1629954542.jpg" alt="Our second memory">
+    <p class="photo-caption">My favourite person 💗</p>
+  </div>
+
+  <div class="card">
+    <p>
+      If I could choose one person to spend
+      a thousand lifetimes with,
+      I would choose you every single time.
+    </p>
+    <div class="small-heart">♥</div>
+  </div>
+
+  <div class="navigation">
+    <button onclick="previousPage()">← Back</button>
+    <button onclick="nextPage()">Next Memory →</button>
+  </div>
+</section>
+
+<!-- PAGE 5: MEMORY 3 -->
+<section class="page" id="page5">
+  <h2>Memory No. 3 🌷</h2>
+
+  <div class="photo">
+    <img src="1708615287929.jpg" alt="Our third memory">
+    <p class="photo-caption">Us, always together 🌹</p>
+  </div>
+
+  <div class="card">
+    <p>
+      I don't need a perfect world.
+      I just need you beside me,
+      and every little moment becomes beautiful.
+    </p>
+    <div class="small-heart">♥</div>
+  </div>
+
+  <div class="navigation">
+    <button onclick="previousPage()">← Back</button>
+    <button onclick="nextPage()">Next Memory →</button>
+  </div>
+</section>
+
+<!-- PAGE 6: MEMORY 4 -->
+<section class="page" id="page6">
+  <h2>Memory No. 4 💖</h2>
+
+  <div class="photo">
+    <img src="Snapchat-1620013703.jpg" alt="Our fourth memory">
+    <p class="photo-caption">Forever memories 💖</p>
+  </div>
+
+  <div class="card">
+    <p>
+      Every picture has a story.
+      Every story has a feeling.
+      And every feeling reminds me how lucky I am
+      to have you, Laiba.
+    </p>
+    <div class="small-heart">♥</div>
+  </div>
+
+  <div class="navigation">
+    <button onclick="previousPage()">← Back</button>
+    <button onclick="nextPage()">Next Surprise →</button>
+  </div>
+</section>
+
+<!-- PAGE 7: PROMISE -->
+<section class="page" id="page7">
+  <div class="heart">💍</div>
+  <h2>A Little Promise</h2>
+
+  <div class="card">
+    <p>
+      I promise to keep choosing you.
+      I promise to respect you, support you
+      and stand beside you through every season of life.
+    </p>
+
+    <p>
+      I promise to celebrate your happiness,
+      hold your hand in difficult times
+      and never stop making efforts for our love.
+    </p>
+
+    <p class="final-message">
+      My today, my tomorrow, my forever. ❤️
+    </p>
+  </div>
+
+  <p>With love, Ashan</p>
+
+  <div class="navigation">
+    <button onclick="previousPage()">← Back</button>
+    <button onclick="nextPage()">One Last Surprise 💝</button>
+  </div>
+</section>
+
+<!-- PAGE 8: FINAL BIRTHDAY -->
+<section class="page" id="page8">
+  <div class="heart">🎂❤️</div>
+
+  <h1>Happy Birthday, My Laiba!</h1>
+
+  <div class="card">
+    <h2>To My Forever Love 💕</h2>
+
+    <p>
+      May your life always be filled with happiness,
+      beautiful moments, endless smiles
+      and all the love your heart deserves.
+    </p>
+
+    <p>
+      Thank you for being my favourite person,
+      my happiness and my sweetest blessing.
+    </p>
+
+    <p class="final-message">
+      I Love You, Laiba! ❤️
+    </p>
+
+    <h2>Ashan ❤️ Laiba</h2>
+
+    <p>Forever and Always. ♾️</p>
+  </div>
+
+  <button onclick="restartStory()">Watch Our Story Again ↻</button>
+
+  <footer>
+    Made with endless love by Ashan, just for Laiba. 🌹
+  </footer>
 </section>
 
 <script>
+let currentPage = 1;
+const totalPages = 8;
+
+function showPage(number) {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("page" + number).classList.add("active");
+
+  currentPage = number;
+
+  document.getElementById("progress").textContent =
+    "Our Love Story ❤️ " + number + " / " + totalPages;
+
+  window.scrollTo(0, 0);
+}
+
+function nextPage() {
+  if (currentPage < totalPages) {
+    showPage(currentPage + 1);
+  }
+}
+
+function previousPage() {
+  if (currentPage > 1) {
+    showPage(currentPage - 1);
+  }
+}
+
 function openLetter() {
   document.getElementById("loveLetter").style.display = "block";
-  document.getElementById("envelope").style.display = "none";
+  document.getElementById("letterButton").style.display = "none";
+}
+
+function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const button = document.getElementById("musicBtn");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "⏸ Pause Our Song";
+    }).catch(() => {
+      button.textContent = "🎵 Tap to Play Again";
+    });
+  } else {
+    music.pause();
+    button.textContent = "🎵 Play Our Song";
+  }
+}
+
+function restartStory() {
+  showPage(1);
 }
 </script>
 
-</section>
-
-<section id="gallery">
-  <h2>Our Beautiful Memories 📸</h2>
-  <p>Every picture tells a little story of our love.</p>
-
-  <div class="gallery">
-
-    <div class="photo">
-      <img src="IMG_20250510_195616_185.jpg" alt="Memory 1">
-      <p>My favourite moment ❤️</p>
-    </div>
-
-    <div class="photo">
-      <img src="Snapchat-1629954542.jpg" alt="Memory 2">
-      <p>My favourite person 💕</p>
-    </div>
-
-    <div class="photo">
-      <img src="1708615287929.jpg" alt="Memory 3">
-      <p>Us, always together 🌹</p>
-    </div>
-
-    <div class="photo">
-      <img src="Snapchat-1620013703.jpg" alt="Memory 4">
-      <p>Forever memories 💖</p>
-    </div>
-
-  </div>
-</section>
-
-<section>
-  <h2>A Little Promise 💍</h2>
-  <div class="memory">
-    <p>
-      I promise to keep choosing you,
-      to make you smile,
-      to stand beside you
-      and to love you more with every passing day.
-    </p>
-  </div>
-</section>
-
-<section>
-  <div class="heart">💗</div>
-  <h1>I Love You, Wifey!</h1>
-  <p>May your birthday be as beautiful as your smile.</p>
-  <p>Happy Birthday, My Forever Love! 🎂</p>
-</section>
-
-<footer>
-  Made with ❤️ just for you.
-</footer>
-
 </body>
 </html>
-

@@ -567,6 +567,111 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 </script>
+<style>
+#loveLogin {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: linear-gradient(135deg, #ffe1ec, #fff0f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+}
+.login-card {
+  background: white;
+  padding: 30px 22px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0 5px 25px #d99aaa55;
+}
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: 1px solid #e8b7c7;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  background: #d85b83;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  margin-top: 12px;
+  font-size: 16px;
+}
+#loginMessage {
+  color: #c0395b;
+  font-size: 14px;
+}
+</style>
 
+<div id="loveLogin">
+  <div class="login-card">
+    <h2>❤️ Ashan & Laiba ❤️</h2>
+    <p>Welcome to Our Memories</p>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="loginEmail"
+        placeholder="Your Email"
+        required
+      >
+
+      <input
+        type="password"
+        id="loginPassword"
+        placeholder="Your Password"
+        required
+      >
+
+      <button type="submit">Login ❤️</button>
+    </form>
+
+    <p id="loginMessage"></p>
+  </div>
+</div>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const loginMessage = document.getElementById("loginMessage");
+
+async function checkLogin() {
+  const { data } = await supabaseClient.auth.getSession();
+
+  if (data.session) {
+    document.getElementById("loveLogin").style.display = "none";
+  }
+}
+
+loginForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  loginMessage.textContent = "Please wait...";
+
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    loginMessage.textContent = "Login failed. Check your email and password.";
+  } else {
+    document.getElementById("loveLogin").style.display = "none";
+  }
+});
+
+checkLogin();
+</script>
 </body>
 </html>

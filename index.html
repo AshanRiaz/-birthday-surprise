@@ -210,6 +210,43 @@ footer {
     opacity: 0;
   }
 }
+  /* Romantic Heart Photo Frames */
+.photo {
+  background: linear-gradient(145deg, #fff, #ffe6ef);
+  border: 3px solid #e8a0bd;
+  border-radius: 28px;
+  padding: 14px;
+  box-shadow: 0 8px 25px #d6337544;
+}
+
+.photo img {
+  width: 100%;
+  height: 340px;
+  object-fit: cover;
+  border-radius: 25px 25px 45% 45%;
+  border: 3px solid #f3b2cc;
+}
+
+.photo-caption {
+  color: #b83265;
+  font-size: 17px;
+  font-style: italic;
+  padding: 10px;
+} 
+  .photo {
+  position: relative;
+  overflow: hidden;
+  animation: photoGlow 3s infinite alternate;
+}
+
+@keyframes photoGlow {
+  from {
+    box-shadow: 0 5px 18px #d6337533;
+  }
+  to {
+    box-shadow: 0 8px 30px #d6337580;
+  }
+}
 </style>
 </head>
 

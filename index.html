@@ -648,6 +648,7 @@ async function checkLogin() {
 
   if (data.session) {
     document.getElementById("loveLogin").style.display = "none";
+    await loadPrivatePhotos();
   }
 }
 
@@ -666,11 +667,37 @@ loginForm.addEventListener("submit", async function(e) {
 
   if (error) {
     loginMessage.textContent = "Login failed. Check your email and password.";
-  } else {
+    } else {
     document.getElementById("loveLogin").style.display = "none";
+    await loadPrivatePhotos();
   }
 });
+async function loadPrivatePhotos() {
+  const photos = [
+    "IMG_20250510_195616_185.jpg",
+    "Snapchat-1629954542.jpg",
+    "1708615287929.jpg",
+    "Snapchat-1620013703.jpg"
+  ];
 
+  for (const filename of photos) {
+    const { data, error } = await supabaseClient
+      .storage
+      .from("our-memories")
+      .createSignedUrl(filename, 3600);
+
+    if (error) {
+      console.error("Photo loading error:", filename, error);
+      continue;
+    }
+
+    const img = document.querySelector(`img[src="${filename}"]`);
+
+    if (img) {
+      img.src = data.signedUrl;
+    }
+  }
+}
 checkLogin();
 </script> 
   <button onclick="logoutUser()" id="logoutBtn"

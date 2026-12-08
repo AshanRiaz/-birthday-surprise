@@ -672,6 +672,24 @@ loginForm.addEventListener("submit", async function(e) {
 });
 
 checkLogin();
+</script> 
+  <button onclick="logoutUser()" id="logoutBtn"
+style="position:fixed;top:15px;right:15px;z-index:9999;
+background:#d85b83;color:white;border:0;padding:10px 16px;
+border-radius:20px;">
+Logout ❤️
+</button>
+
+<script>
+async function logoutUser() {
+  const { error } = await supabaseClient.auth.signOut();
+
+  if (error) {
+    alert("Logout failed. Please try again.");
+  } else {
+    location.reload();
+  }
+}
 </script>
 </body>
 </html>

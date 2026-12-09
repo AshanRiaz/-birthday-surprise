@@ -246,6 +246,24 @@ footer {
   to {
     box-shadow: 0 8px 30px #d6337580;
   }
+} 
+  .memory-photo {
+  width: 100%;
+  max-width: 330px;
+  margin: 15px auto;
+  padding: 10px;
+  background: #fff;
+  border: 3px solid #f3b2cc;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px #b65b7c55;
+}
+
+.memory-photo img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 15px;
+  display: block;
 }
 </style>
 </head>
@@ -500,8 +518,12 @@ footer {
     <div class="envelope" onclick="openMemory(1)">💌</div>
     <h2>Memory 1 – Our First Day</h2>
     <div id="memory1" style="display:none">
-      <p>14 December 2023 — The beginning of our forever. ❤️</p>
-    </div>
+      <div class="memory-photo">
+  <img src="1708615287917.jpg" alt="Our First Day">
+</div>
+
+<p>14 December 2023</p>
+<p>The day our beautiful forever story began. Every moment since then has been special. ❤️</p>
 
     <div class="envelope" onclick="openMemory(2)">💌</div>
     <h2>Memory 2 – Our Engagement</h2>
@@ -858,8 +880,8 @@ async function loadPrivatePhotos() {
   const photos = [
     "IMG_20250510_195616_185.jpg",
     "Snapchat-1629954542.jpg",
-    "1708615287929.jpg",
-    "Snapchat-1620013703.jpg"
+    "Snapchat-1620013703.jpg",
+    "1708615287917.jpg"
   ];
 
   for (const filename of photos) {

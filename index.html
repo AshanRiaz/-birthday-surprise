@@ -484,8 +484,63 @@ footer {
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">Next Surprise →</button>
+  </div> 
+  <button onclick="showMemoryPage()">
+  Open Our Special Memories 💌
+  </button>
+
+</section> 
+  <!-- SPECIAL MEMORY ENVELOPES -->
+<section class="page" id="memoryPage">
+  <div class="heart">❤️</div>
+  <h1>Our Little Memories</h1>
+  <p>Every little moment with you is precious, Laiba 💕</p>
+
+  <div class="card">
+    <div class="envelope" onclick="openMemory(1)">💌</div>
+    <h2>Memory 1 – Our First Day</h2>
+    <div id="memory1" style="display:none">
+      <p>14 December 2023 — The beginning of our forever. ❤️</p>
+    </div>
+
+    <div class="envelope" onclick="openMemory(2)">💌</div>
+    <h2>Memory 2 – Our Engagement</h2>
+    <div id="memory2" style="display:none">
+      <p>1 January 2025 — One step closer to forever. 💍</p>
+    </div>
+
+    <div class="envelope" onclick="openMemory(3)">💌</div>
+    <h2>Memory 3 – Your Birthday</h2>
+    <div id="memory3" style="display:none">
+      <p>11 December — The day my world became even more beautiful. 🎂</p>
+    </div>
+
+    <div class="envelope" onclick="openMemory(4)">💌</div>
+    <h2>Memory 4 – My Favourite Person</h2>
+    <div id="memory4" style="display:none">
+      <p>Every smile of yours is my favourite memory. ❤️</p>
+    </div>
+
+    <div class="envelope" onclick="openMemory(5)">💌</div>
+    <h2>Memory 5 – Our Beautiful Moments</h2>
+    <div id="memory5" style="display:none">
+      <p>With you, even ordinary days feel magical. ✨</p>
+    </div>
+
+    <div class="envelope" onclick="openMemory(6)">💌</div>
+    <h2>Memory 6 – My Promise</h2>
+    <div id="memory6" style="display:none">
+      <p>I will keep choosing you, every single day. 🌹</p>
+    </div>
+
+    <div class="envelope" onclick="openMemory(7)">💌</div>
+    <h2>Memory 7 – Forever Us</h2>
+    <div id="memory7" style="display:none">
+      <p>Our story is my favourite story. Ashan ❤️ Laiba</p>
+    </div>
   </div>
 
+  <button onclick="showPage(7)">Continue Our Story ❤️</button>
 </section>
 
 <!-- PAGE 7: PROMISE -->
@@ -620,7 +675,24 @@ function previousPage() {
 function openLetter() {
   document.getElementById("loveLetter").style.display = "block";
   document.getElementById("letterButton").style.display = "none";
-}
+} 
+  function openMemory(number) {
+  const memory = document.getElementById("memory" + number);
+  if (memory.style.display === "none") {
+    memory.style.display = "block";
+  } else {
+    memory.style.display = "none";
+  }
+  }
+  function showMemoryPage() {
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("memoryPage").classList.add("active");
+  document.getElementById("progress").textContent = "Our Special Memories ❤️";
+  window.scrollTo(0, 0);
+  }
 
 function toggleMusic() {
 

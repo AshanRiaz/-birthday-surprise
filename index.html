@@ -525,39 +525,71 @@ footer {
 <p>14 December 2023</p>
 <p>The day our beautiful forever story began. Every moment since then has been special. ❤️</p>
 
-    <div class="envelope" onclick="openMemory(2)"><div class="memory-photo">
-  <img src="IMG-20260111-WA0174.jpg" alt="Our Engagement">
+    <div class="envelope" onclick="openMemory(2)">💌</div>
+
+<h2>Memory 2 – Our Engagement</h2>
+
+<div id="memory2" style="display:none">
+
+  <div class="memory-photo">
+    <img src="IMG-20260111-WA0174.jpg" alt="Our Engagement">
+  </div>
+
+  <p>1 January 2025</p>
+  <p>The day our forever promise became even more special. 💍❤️</p>
+
 </div>
 
-<p>1 January 2025</p>
-<p>The day our forever promise became even more special. 💍❤️</p>
-    </div>
+    <div class="envelope" onclick="openMemory(3)">💌</div>
 
-    <div class="envelope" onclick="openMemory(3)">💌<div class="memory-photo">
-  <img src="Snapchat-972617888.jpg" alt="Our Memory Day">
+<h2>Memory 3 – Our Memory Day</h2>
+
+<div id="memory3" style="display:none">
+
+  <div class="memory-photo">
+    <img src="Snapchat-972617888.jpg" alt="Our Memory Day">
+  </div>
+
+  <p>Our Memory Day ❤️</p>
+  <p>Some days become memories that stay in our hearts forever. ❤️</p>
+
+</div>
+    </div>
+<div class="envelope" onclick="openMemory(4)">💌</div>
+
+<h2>Memory 4 – Your Birthday</h2>
+
+<div id="memory4" style="display:none">
+
+  <div class="memory-photo">
+    <img src="Snapchat-1644811708.jpg" alt="Laiba's Birthday">
+  </div>
+
+  <p>11 December ❤️</p>
+  <p>The day my favourite person came into this world. You are my happiness, my sweetheart. ❤️</p>
+
 </div>
 
-<p>Our Memory Day ❤️</p>
-<p>Some days become memories that stay in our hearts forever. ❤️</p>
-    </div>
+    <div class="envelope" onclick="openMemory(5)">💌</div>
 
-    <div class="envelope" onclick="openMemory(4)">💌<div class="memory-photo">
-  <img src="Snapchat-1644811708.jpg" alt="Laiba's Birthday">
+<h2>Memory 5 – Our Beautiful Moments</h2>
+
+<div id="memory5" style="display:none">
+
+  <div class="memory-photo">
+    <img src="Snapchat-1239225537.jpg" alt="Our Beautiful Moments">
+  </div>
+
+  <p>Our Beautiful Moments ❤️</p>
+  <p>Every moment spent with you becomes a beautiful memory I want to keep forever. 💕</p>
+
 </div>
 
-<p>11 December ❤️</p>
-<p>The day my favourite person came into this world. You are my happiness, my sweetheart. ❤️</p>
-    </div>
+    <div class="envelope" onclick="openMemory(6)">💌</div>
 
-    <div class="envelope" onclick="openMemory(5)"><div class="memory-photo">
-  <img src="Snapchat-1239225537.jpg" alt="Our Beautiful Moments">
-</div>
+<h2>Memory 6 – My Promise to You</h2>
 
-<p>Our Beautiful Moments ❤️</p>
-<p>Every moment spent with you becomes a beautiful memory I want to keep forever. 💕</p>
-    </div>
-
-    <div class="envelope" onclick="openMemory(6)">💌<div id="memory6" style="display:none">
+<div id="memory6" style="display:none">
 
   <div class="memory-photo">
     <img src="1708615287929.jpg" alt="My Promise">
@@ -566,10 +598,13 @@ footer {
   <p>My Promise to You ❤️</p>
   <p>I promise to stand beside you, respect you, support you and keep loving you through every season of life. ❤️</p>
 
-    </div>
+</div>
 
     <div class="envelope" onclick="openMemory(7)">💌</div>
-    <div id="memory7" style="display:none">
+
+<h2>Memory 7 – Forever Us</h2>
+
+<div id="memory7" style="display:none">
 
   <div class="memory-photo">
     <img src="Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg" alt="Forever Us">
@@ -578,8 +613,7 @@ footer {
   <p>Forever Us ❤️</p>
   <p>No matter where life takes us, my favourite place will always be beside you. Ashan ❤️ Laiba</p>
 
-    </div>
-  </div>
+</div>
 
   <button onclick="showPage(7)">Continue Our Story ❤️</button>
 </section>
@@ -897,16 +931,17 @@ loginForm.addEventListener("submit", async function(e) {
 });
 async function loadPrivatePhotos() {
   const photos = [
-    "IMG_20250510_195616_185.jpg",
-    "Snapchat-1629954542.jpg",
-    "Snapchat-1620013703.jpg",
-    "1708615287917.jpg",
-    "IMG-20260111-WA0174.jpg",
-    "Snapchat-972617888.jpg",
-    "Snapchat-1644811708.jpg",
-    "Snapchat-1239225537.jpg",
-    "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg",
-  ];
+  "IMG_20250510_195616_185.jpg",
+  "Snapchat-1629954542.jpg",
+  "1708615287929.jpg",
+  "Snapchat-1620013703.jpg",
+  "1708615287917.jpg",
+  "IMG-20260111-WA0174.jpg",
+  "Snapchat-972617888.jpg",
+  "Snapchat-1644811708.jpg",
+  "Snapchat-1239225537.jpg",
+  "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg"
+];
 
   for (const filename of photos) {
     const { data, error } = await supabaseClient

@@ -525,40 +525,59 @@ footer {
 <p>14 December 2023</p>
 <p>The day our beautiful forever story began. Every moment since then has been special. ❤️</p>
 
-    <div class="envelope" onclick="openMemory(2)">💌</div>
-    <h2>Memory 2 – Our Engagement</h2>
-    <div id="memory2" style="display:none">
-      <p>1 January 2025 — One step closer to forever. 💍</p>
+    <div class="envelope" onclick="openMemory(2)"><div class="memory-photo">
+  <img src="IMG-20260111-WA0174.jpg" alt="Our Engagement">
+</div>
+
+<p>1 January 2025</p>
+<p>The day our forever promise became even more special. 💍❤️</p>
     </div>
 
-    <div class="envelope" onclick="openMemory(3)">💌</div>
-    <h2>Memory 3 – Your Birthday</h2>
-    <div id="memory3" style="display:none">
-      <p>11 December — The day my world became even more beautiful. 🎂</p>
+    <div class="envelope" onclick="openMemory(3)">💌<div class="memory-photo">
+  <img src="Snapchat-972617888.jpg" alt="Our Memory Day">
+</div>
+
+<p>Our Memory Day ❤️</p>
+<p>Some days become memories that stay in our hearts forever. ❤️</p>
     </div>
 
-    <div class="envelope" onclick="openMemory(4)">💌</div>
-    <h2>Memory 4 – My Favourite Person</h2>
-    <div id="memory4" style="display:none">
-      <p>Every smile of yours is my favourite memory. ❤️</p>
+    <div class="envelope" onclick="openMemory(4)">💌<div class="memory-photo">
+  <img src="Snapchat-1644811708.jpg" alt="Laiba's Birthday">
+</div>
+
+<p>11 December ❤️</p>
+<p>The day my favourite person came into this world. You are my happiness, my sweetheart. ❤️</p>
     </div>
 
-    <div class="envelope" onclick="openMemory(5)">💌</div>
-    <h2>Memory 5 – Our Beautiful Moments</h2>
-    <div id="memory5" style="display:none">
-      <p>With you, even ordinary days feel magical. ✨</p>
+    <div class="envelope" onclick="openMemory(5)"><div class="memory-photo">
+  <img src="Snapchat-1239225537.jpg" alt="Our Beautiful Moments">
+</div>
+
+<p>Our Beautiful Moments ❤️</p>
+<p>Every moment spent with you becomes a beautiful memory I want to keep forever. 💕</p>
     </div>
 
-    <div class="envelope" onclick="openMemory(6)">💌</div>
-    <h2>Memory 6 – My Promise</h2>
-    <div id="memory6" style="display:none">
-      <p>I will keep choosing you, every single day. 🌹</p>
+    <div class="envelope" onclick="openMemory(6)">💌<div id="memory6" style="display:none">
+
+  <div class="memory-photo">
+    <img src="1708615287929.jpg" alt="My Promise">
+  </div>
+
+  <p>My Promise to You ❤️</p>
+  <p>I promise to stand beside you, respect you, support you and keep loving you through every season of life. ❤️</p>
+
     </div>
 
     <div class="envelope" onclick="openMemory(7)">💌</div>
-    <h2>Memory 7 – Forever Us</h2>
     <div id="memory7" style="display:none">
-      <p>Our story is my favourite story. Ashan ❤️ Laiba</p>
+
+  <div class="memory-photo">
+    <img src="Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg" alt="Forever Us">
+  </div>
+
+  <p>Forever Us ❤️</p>
+  <p>No matter where life takes us, my favourite place will always be beside you. Ashan ❤️ Laiba</p>
+
     </div>
   </div>
 
@@ -881,7 +900,12 @@ async function loadPrivatePhotos() {
     "IMG_20250510_195616_185.jpg",
     "Snapchat-1629954542.jpg",
     "Snapchat-1620013703.jpg",
-    "1708615287917.jpg"
+    "1708615287917.jpg",
+    "IMG-20260111-WA0174.jpg",
+    "Snapchat-972617888.jpg",
+    "Snapchat-1644811708.jpg",
+    "Snapchat-1239225537.jpg",
+    "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg",
   ];
 
   for (const filename of photos) {

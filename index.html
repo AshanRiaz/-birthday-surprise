@@ -992,7 +992,35 @@ background:#d85b83;color:white;border:0;padding:10px 16px;
 border-radius:20px;">
 Logout ❤️
 </button>
+<script>
+function createFloatingHearts() {
+  const symbols = ["❤️", "💕", "🌹", "💖", "🌸"];
 
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    heart.style.position = "fixed";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "-30px";
+    heart.style.fontSize = "22px";
+    heart.style.zIndex = "9998";
+    heart.style.pointerEvents = "none";
+    heart.style.transition = "transform 7s linear, opacity 7s";
+
+    document.body.appendChild(heart);
+
+    requestAnimationFrame(() => {
+      heart.style.transform = "translateY(-110vh) rotate(360deg)";
+      heart.style.opacity = "0";
+    });
+
+    setTimeout(() => heart.remove(), 7000);
+  }, 1200);
+}
+
+createFloatingHearts();
+</script>
 <script>
 async function logoutUser() {
   const { error } = await supabaseClient.auth.signOut();

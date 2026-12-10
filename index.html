@@ -1083,8 +1083,7 @@ window.newMemoryItems = [];
     photo.appendChild(img);
     photo.appendChild(caption);
     gallery.appendChild(photo);
-  }
-  const memoryIndex = window.newMemoryItems.length;
+    const memoryIndex = window.newMemoryItems.length;
 
 window.newMemoryItems.push({
   image: data.signedUrl,
@@ -1104,6 +1103,8 @@ const cards = document.getElementById("specialMemoryCards");
 if (cards) {
   cards.appendChild(envelope);
 }
+  }
+  
 
   if (newPhotos.length === 0) {
     gallery.textContent = "Our new memories will appear here. ❤️";

@@ -967,9 +967,10 @@ async function checkLogin() {
 }
 
 
-loginForm.addEventListener("submit", async function(e) {
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
   e.preventDefault();
 
+  const loginMessage = document.getElementById("loginMessage");
   loginMessage.textContent = "Please wait...";
 
   const email = document.getElementById("loginEmail").value.trim();
@@ -979,6 +980,16 @@ loginForm.addEventListener("submit", async function(e) {
     email: email,
     password: password
   });
+
+  if (error) {
+    loginMessage.textContent = "Login failed: " + error.message;
+    return;
+  }
+
+  document.getElementById("loveLogin").style.display = "none";
+  await loadPrivatePhotos();
+});
+
 
   if (error) {
     loginMessage.textContent = "Login failed: " + error.message;

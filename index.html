@@ -983,7 +983,7 @@ loginForm.addEventListener("submit", async function(e) {
   if (error) {
     loginMessage.textContent = "Login failed: " + error.message;
     return;
-  }
+  we}
 
   document.getElementById("loveLogin").style.display = "none";
   await loadPrivatePhotos();
@@ -997,6 +997,7 @@ loginForm.addEventListener("submit", async function(e) {
     await loadPrivatePhotos();
   }
 });
+
 
 async function loadPrivatePhotos() {
   const photos = [
@@ -1012,17 +1013,97 @@ async function loadPrivatePhotos() {
     "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg"
   ];
 
-  // Load existing photos without changing them
+  // Load original photos from bucket root
   for (const filename of photos) {
+    const { data, error } = await supabaseClient
+      .storage
+      .from("our-memories")
+      .createSignedUrl(filename, 3600);
+
+    if (error) {
+      console.error("Photo loading error:", filename, error);
+      continue;
+    }
+
+    document.querySelectorAll("img").forEach(img => {
+      if (img.getAttribute("src") === filename) {
+        img.src = data.signedUrl;
+      }
+    });
+  }
+
+  // Load new photos from private folder
+  const { data: files, error: listError } =
+    await supabaseClient
+      .storage
+      .from("our-memories")
+      .list("new-memories", { limit: 100 });
+
+  if (listError) {
+    console.error("Gallery listing error:", listError);
+    return;
+  }
+
+  const captions = [
+    "Every moment with you becomes my favourite memory. ❤️",
+    "Your smile makes every picture beautiful. 💕",
+    "I wish I could relive this moment with you. 🌹",
+    "My favourite place will always be beside you. ❤️",
+    "Another memory, another reason to love you. 💖",
+    "With you, ordinary moments become magical. ✨"
+  ];
+
+  const newPhotos = (files || []).filter(file =>
+    file.name &&
+    /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+  );
+
+  window.newMemoryItems = [];
+
+  const cards = document.getElementById("specialMemoryCards");
+
+  if (cards) {
+    cards.innerHTML = "";
+  }
+
+  for (let i = 0; i < Math.min(newPhotos.length, 20); i++) {
+    const filename = newPhotos[i].name;
+
     const { data, error } = await supabaseClient
       .storage
       .from("our-memories")
       .createSignedUrl("new-memories/" + filename, 3600);
 
     if (error) {
-      console.error("Photo loading error:", filename, error);
+      console.error("New photo error:", filename, error);
       continue;
     }
+
+    const memoryIndex = window.newMemoryItems.length;
+
+    window.newMemoryItems.push({
+      image: data.signedUrl,
+      message: captions[i % captions.length]
+    });
+
+    const envelope = document.createElement("button");
+
+    envelope.textContent =
+      "💌 Open Memory " + (memoryIndex + 1);
+
+    envelope.style.cssText =
+      "background:#f8d5e3;color:#9b4568;padding:15px;margin:8px;border:0;border-radius:15px;font-size:16px;";
+
+    envelope.onclick = () => showNewMemory(memoryIndex);
+
+    if (cards) {
+      cards.appendChild(envelope);
+    }
+  }
+
+  console.log("New memories loaded:", window.newMemoryItems.length);
+}
+
 
     document.querySelectorAll("img").forEach(img => {
       if (img.getAttribute("src") === filename) {

@@ -1006,7 +1006,7 @@ async function loadPrivatePhotos() {
     const { data, error } = await supabaseClient
       .storage
       .from("our-memories")
-      .createSignedUrl(filename, 3600);
+      .createSignedUrl("new-memories/" + filename, 3600);
 
     if (error) {
       console.error("Photo loading error:", filename, error);
@@ -1084,8 +1084,7 @@ window.newMemoryItems = [];
 
     photo.appendChild(img);
     photo.appendChild(caption);
-    gallery.appendChild(photo);
-    const memoryIndex = window.newMemoryItems.length;
+   const memoryIndex = window.newMemoryItems.length;
 
 window.newMemoryItems.push({
   image: data.signedUrl,
@@ -1105,7 +1104,6 @@ const cards = document.getElementById("specialMemoryCards");
 if (cards) {
   cards.appendChild(envelope);
 }
-  }
   
 
   if (newPhotos.length === 0) {

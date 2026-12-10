@@ -1124,19 +1124,54 @@ function showNewMemory(index) {
 
   const preview = document.getElementById("newMemoryPreview");
 
+  preview.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(80, 20, 45, 0.75);
+    overflow-y: auto;
+  `;
+
   preview.innerHTML = `
-    <div class="card">
+    <div onclick="event.stopPropagation()"
+      style="background:#fff0f5;
+      border:3px solid #e8a1bb;
+      border-radius:25px;
+      padding:20px;
+      width:100%;
+      max-width:400px;
+      text-align:center;
+      box-shadow:0 10px 40px #0005;">
+
+      <h2 style="color:#b52d68;">
+        A Special Memory ❤️
+      </h2>
+
       <img src="${memory.image}"
-           style="width:100%;border-radius:15px;">
-      <p class="photo-caption">${memory.message}</p>
-      <button onclick="document.getElementById('newMemoryPreview').innerHTML=''">
+        style="width:100%;border-radius:18px;">
+
+      <p style="color:#91415e;font-size:20px;">
+        ${memory.message}
+      </p>
+
+      <button onclick="closeNewMemory()">
         Close Memory ❤️
       </button>
     </div>
   `;
 
-  preview.scrollIntoView({ behavior: "smooth" });
-  }
+  preview.onclick = closeNewMemory;
+}
+
+function closeNewMemory() {
+  const preview = document.getElementById("newMemoryPreview");
+  preview.innerHTML = "";
+  preview.style.display = "none";
+}
 checkLogin();
 </script> 
   <button onclick="logoutUser()" id="logoutBtn"

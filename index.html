@@ -1028,10 +1028,10 @@ async function loadPrivatePhotos() {
   gallery.innerHTML = "";
 
   const { data: files, error: listError } =
-    await supabaseClient
-      .storage
-      .from("our-memories")
-      .list("", { limit: 100 });
+  await supabaseClient
+    .storage
+    .from("our-memories")
+    .list("new-memories", { limit: 100 });
 
   if (listError) {
     console.error("Gallery listing error:", listError);

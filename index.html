@@ -966,18 +966,29 @@ async function checkLogin() {
   }
 }
 
+
 loginForm.addEventListener("submit", async function(e) {
   e.preventDefault();
 
   loginMessage.textContent = "Please wait...";
 
-  const email = document.getElementById("loginEmail").value;
+  const email = document.getElementById("loginEmail").value.trim();
   const password = document.getElementById("loginPassword").value;
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
     email: email,
     password: password
   });
+
+  if (error) {
+    loginMessage.textContent = "Login failed: " + error.message;
+    return;
+  }
+
+  document.getElementById("loveLogin").style.display = "none";
+  await loadPrivatePhotos();
+});
+
 
   if (error) {
     loginMessage.textContent = "Login failed. Check your email and password.";

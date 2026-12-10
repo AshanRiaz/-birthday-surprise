@@ -1036,7 +1036,7 @@ async function loadPrivatePhotos() {
     "Another memory, another reason to love you. 💖",
     "With you, ordinary moments become magical. ✨"
   ];
-
+window.newMemoryItems = [];
   for (let i = 0; i < newPhotos.length; i++) {
     const filename = newPhotos[i].name;
 
@@ -1065,6 +1065,26 @@ async function loadPrivatePhotos() {
     photo.appendChild(caption);
     gallery.appendChild(photo);
   }
+  const memoryIndex = window.newMemoryItems.length;
+
+window.newMemoryItems.push({
+  image: data.signedUrl,
+  message: captions[i % captions.length]
+});
+
+const envelope = document.createElement("button");
+envelope.textContent = "💌 Open Memory " + (memoryIndex + 1);
+
+envelope.style.cssText =
+  "background:#f8d5e3;color:#9b4568;padding:15px;margin:8px;border:0;border-radius:15px;font-size:16px;";
+
+envelope.onclick = () => showNewMemory(memoryIndex);
+
+const cards = document.getElementById("specialMemoryCards");
+
+if (cards) {
+  cards.appendChild(envelope);
+}
 
   if (newPhotos.length === 0) {
     gallery.textContent = "Our new memories will appear here. ❤️";
@@ -1077,7 +1097,26 @@ async function loadPrivatePhotos() {
 
   gallery.appendChild(special);
 }
+function showNewMemory(index) {
+  const memory = window.newMemoryItems[index];
 
+  if (!memory) return;
+
+  const preview = document.getElementById("newMemoryPreview");
+
+  preview.innerHTML = `
+    <div class="card">
+      <img src="${memory.image}"
+           style="width:100%;border-radius:15px;">
+      <p class="photo-caption">${memory.message}</p>
+      <button onclick="document.getElementById('newMemoryPreview').innerHTML=''">
+        Close Memory ❤️
+      </button>
+    </div>
+  `;
+
+  preview.scrollIntoView({ behavior: "smooth" });
+  }
 checkLogin();
 </script> 
   <button onclick="logoutUser()" id="logoutBtn"

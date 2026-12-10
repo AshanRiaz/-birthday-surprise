@@ -1040,6 +1040,8 @@ async function loadPrivatePhotos() {
   }
 
   const oldPhotos = new Set(photos);
+  console.log("ALL STORAGE FILES:", files);
+console.log("OLD PHOTOS:", photos);
 
   const newPhotos = (files || []).filter(file =>
     file.name &&

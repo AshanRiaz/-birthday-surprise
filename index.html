@@ -1058,7 +1058,7 @@ console.log("OLD PHOTOS:", photos);
     "With you, ordinary moments become magical. ✨"
   ];
 window.newMemoryItems = [];
-  for (let i = 0; i < newPhotos.length; i++) {
+  for (let i = 0; i < Math.min(newPhotos.length, 20); i++) {
     const filename = newPhotos[i].name;
 
     const { data, error } = await supabaseClient

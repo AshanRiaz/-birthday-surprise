@@ -718,11 +718,23 @@ footer {
 
   </div>
 
-</section>
+</section> 
+  <section class="page" id="page9">
+  <div class="card">
+    <h1>Our Photo Gallery ❤️</h1>
+    <p>Every picture holds a beautiful memory with you. 💕</p>
+
+    <div id="newGalleryPhotos"></div>
+
+    <button onclick="showPage(8)">
+      Back to Birthday Surprise ❤️
+    </button>
+  </div>
+  </section>
 
 <script>
 let currentPage = 1;
-const totalPages = 8;
+const totalPages = 9;
 
 function showPage(number) {
 
@@ -744,7 +756,10 @@ function nextPage() {
   if (currentPage < totalPages) {
     showPage(currentPage + 1);
   }
-}
+} 
+  <button onclick="showPage(1)">
+  Back to Our Story ❤️
+</button>
 
 function previousPage() {
   if (currentPage > 1) {

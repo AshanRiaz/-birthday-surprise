@@ -481,7 +481,7 @@ footer {
 
   <h2>Our Forever Memories 💖</h2>
 
-  <<div class="photo">
+  <div class="photo">
   <img src="Snapchat-1620013703.jpg" alt="Our fourth memory">
   <p class="photo-caption">A thousand memories, and I still want a thousand more with you. 💕 💖</p>
   </div>
@@ -955,26 +955,30 @@ const supabaseClient = window.supabase.createClient(
 
 <script>
 
+
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
 
 async function checkLogin() {
-  const { data, error } = await supabaseClient.auth.getSession();
+  try {
+    const { data, error } = await supabaseClient.auth.getSession();
 
-  if (error) {
-    loginMessage.textContent = error.message;
-    return;
-  }
+    if (error) {
+      loginMessage.textContent = error.message;
+      return;
+    }
 
-  if (data.session) {
-    document.getElementById("loveLogin").style.display = "none";
-    await loadPrivatePhotos();
+    if (data.session) {
+      document.getElementById("loveLogin").style.display = "none";
+      await loadPrivatePhotos();
+    }
+  } catch (err) {
+    loginMessage.textContent = "Error: " + err.message;
   }
 }
 
 loginForm.addEventListener("submit", async function(e) {
   e.preventDefault();
-
   loginMessage.textContent = "Please wait...";
 
   const email = document.getElementById("loginEmail").value.trim();
@@ -982,8 +986,8 @@ loginForm.addEventListener("submit", async function(e) {
 
   try {
     const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
+      email,
+      password
     });
 
     if (error) {
@@ -991,8 +995,8 @@ loginForm.addEventListener("submit", async function(e) {
       return;
     }
 
-    loginMessage.textContent = "Login successful ❤️";
     document.getElementById("loveLogin").style.display = "none";
+    loginMessage.textContent = "Login successful ❤️";
 
     await loadPrivatePhotos();
 
@@ -1001,7 +1005,205 @@ loginForm.addEventListener("submit", async function(e) {
   }
 });
 
+async function loadPrivatePhotos() {
+  const photos = [
+    "IMG_20250510_195616_185.jpg",
+    "Snapchat-1629954542.jpg",
+    "1708615287929.jpg",
+    "Snapchat-1620013703.jpg",
+    "1708615287917.jpg",
+    "IMG-20260111-WA0174.jpg",
+    "Snapchat-972617888.jpg",
+    "Snapchat-1644811708.jpg",
+    "Snapchat-1239225537.jpg",
+    "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg"
+  ];
+
+  try {
+    for (const filename of photos) {
+      const { data, error } = await supabaseClient
+        .storage.from("our-memories")
+        .createSignedUrl(filename, 3600);
+
+      if (error) {
+        console.error("Photo error:", filename, error);
+        continue;
+      }
+
+      document.querySelectorAll("img").forEach(img => {
+        if (img.getAttribute("src") === filename) {
+          img.src = data.signedUrl;
+        }
+      });
+    }
+
+    const { data: files, error: listError } = await supabaseClient
+      .storage.from("our-memories")
+      .list("new-memories", { limit: 100 });
+
+    if (listError) {
+      console.error("Gallery error:", listError);
+      const gallery = document.getElementById("newGalleryPhotos");
+      if (gallery) {
+        gallery.textContent = "Photos could not be loaded. Check storage permissions.";
+      }
+      return;
+    }
+
+    const captions = [
+      "Every moment with you becomes my favourite memory. ❤️",
+      "Your smile makes every picture beautiful. 💕",
+      "I wish I could relive this moment with you. 🌹",
+      "My favourite place will always be beside you. ❤️",
+      "Another memory, another reason to love you. 💖",
+      "With you, ordinary moments become magical. ✨"
+    ];
+
+    const newPhotos = (files || []).filter(file =>
+      file.name && /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
+    );
+
+    window.newMemoryItems = [];
+
+    const gallery = document.getElementById("newGalleryPhotos");
+    const cards = document.getElementById("specialMemoryCards");
+
+    if (gallery) gallery.innerHTML = "";
+    if (cards) cards.innerHTML = "";
+
+    for (let i = 0; i < Math.min(newPhotos.length, 20); i++) {
+      const filename = newPhotos[i].name;
+
+      const { data, error } = await supabaseClient
+        .storage.from("our-memories")
+        .createSignedUrl("new-memories/" + filename, 3600);
+
+      if (error) {
+        console.error("New photo error:", filename, error);
+        continue;
+      }
+
+      const caption = captions[i % captions.length];
+      const memoryIndex = window.newMemoryItems.length;
+
+      window.newMemoryItems.push({
+        image: data.signedUrl,
+        message: caption
+      });
+
+      if (gallery) {
+        const photo = document.createElement("div");
+        photo.className = "photo";
+
+        const img = document.createElement("img");
+        img.src = data.signedUrl;
+        img.alt = "Our new memory";
+
+        const text = document.createElement("p");
+        text.className = "photo-caption";
+        text.textContent = caption;
+
+        photo.appendChild(img);
+        photo.appendChild(text);
+        gallery.appendChild(photo);
+      }
+
+      if (cards) {
+        const envelope = document.createElement("button");
+        envelope.textContent = "💌 Open Memory " + (memoryIndex + 1);
+
+        envelope.style.cssText =
+          "background:#f8d5e3;color:#9b4568;padding:15px;margin:8px;border:0;border-radius:15px;font-size:16px;";
+
+        envelope.onclick = () => showNewMemory(memoryIndex);
+        cards.appendChild(envelope);
+      }
+    }
+
+    if (gallery && newPhotos.length === 0) {
+      gallery.textContent = "Our new memories will appear here. ❤️";
+    }
+
+    if (gallery) {
+      const special = document.createElement("p");
+      special.className = "final-message";
+      special.textContent =
+        "Every picture is a little piece of our forever. Ashan ❤️ Laiba";
+      gallery.appendChild(special);
+    }
+
+    console.log("New memories loaded:", window.newMemoryItems.length);
+
+  } catch (err) {
+    console.error("Gallery loading error:", err);
+    loginMessage.textContent = "Gallery error: " + err.message;
+  }
+}
+
+function showNewMemory(index) {
+  const memory = window.newMemoryItems[index];
+  if (!memory) return;
+
+  const preview = document.getElementById("newMemoryPreview");
+
+  preview.style.cssText = `
+    position: fixed;
+    inset: 0;
+    z-index: 100000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(80, 20, 45, 0.75);
+    overflow-y: auto;
+  `;
+
+  const card = document.createElement("div");
+
+  card.style.cssText = `
+    background: #fff0f5;
+    border: 3px solid #e8a1bb;
+    border-radius: 25px;
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+  `;
+
+  card.onclick = e => e.stopPropagation();
+
+  const heading = document.createElement("h2");
+  heading.textContent = "A Special Memory ❤️";
+
+  const img = document.createElement("img");
+  img.src = memory.image;
+  img.style.cssText = "width:100%;border-radius:18px;";
+
+  const message = document.createElement("p");
+  message.textContent = memory.message;
+
+  const close = document.createElement("button");
+  close.textContent = "Close Memory ❤️";
+  close.onclick = closeNewMemory;
+
+  card.appendChild(heading);
+  card.appendChild(img);
+  card.appendChild(message);
+  card.appendChild(close);
+
+  preview.innerHTML = "";
+  preview.appendChild(card);
+  preview.onclick = closeNewMemory;
+}
+
+function closeNewMemory() {
+  const preview = document.getElementById("newMemoryPreview");
+  preview.innerHTML = "";
+  preview.style.display = "none";
+}
+
 checkLogin();
+
 
 async function loadPrivatePhotos() {
   const photos = [

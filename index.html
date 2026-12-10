@@ -1117,6 +1117,7 @@ if (cards) {
 
   gallery.appendChild(special);
 }
+
 function showNewMemory(index) {
   const memory = window.newMemoryItems[index];
 
@@ -1138,14 +1139,16 @@ function showNewMemory(index) {
 
   preview.innerHTML = `
     <div onclick="event.stopPropagation()"
-      style="background:#fff0f5;
-      border:3px solid #e8a1bb;
-      border-radius:25px;
-      padding:20px;
-      width:100%;
-      max-width:400px;
-      text-align:center;
-      box-shadow:0 10px 40px #0005;">
+      style="
+        background:#fff0f5;
+        border:3px solid #e8a1bb;
+        border-radius:25px;
+        padding:20px;
+        width:100%;
+        max-width:400px;
+        text-align:center;
+        box-shadow:0 10px 40px #0005;
+      ">
 
       <h2 style="color:#b52d68;">
         A Special Memory ❤️
@@ -1161,6 +1164,7 @@ function showNewMemory(index) {
       <button onclick="closeNewMemory()">
         Close Memory ❤️
       </button>
+
     </div>
   `;
 
@@ -1169,9 +1173,11 @@ function showNewMemory(index) {
 
 function closeNewMemory() {
   const preview = document.getElementById("newMemoryPreview");
+
   preview.innerHTML = "";
   preview.style.display = "none";
-}
+  }
+       
 checkLogin();
 </script> 
   <button onclick="logoutUser()" id="logoutBtn"

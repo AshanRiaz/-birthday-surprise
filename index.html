@@ -15,7 +15,7 @@
 
 body {
   font-family: Georgia, serif;
-  background: linear-gradient(135deg, #ffe1ec, #fff0f5, #f8c8dc);
+  background: linear-gradient(135deg,#ffe1ec,#fff0f5,#f8c8dc);
   color: #8b3155;
   text-align: center;
   min-height: 100vh;
@@ -29,241 +29,269 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  animation: fadeIn 0.7s ease;
+  animation: fadeIn .7s ease;
 }
 
-.page.active {
-  display: flex;
-}
+.page.active { display: flex; }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(15px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-h1 {
-  color: #c02660;
-  font-size: 34px;
-  margin: 15px 0;
-}
-
-h2 {
-  color: #b83265;
-  margin-bottom: 18px;
-}
+h1 {color:#c02660;font-size:34px;margin:15px 0}
+h2 {color:#b83265;margin-bottom:18px}
 
 p {
-  font-size: 17px;
-  line-height: 1.8;
-  margin: 12px auto;
-  max-width: 600px;
+  font-size:17px;
+  line-height:1.8;
+  margin:12px auto;
+  max-width:600px;
 }
 
 .heart {
-  font-size: 65px;
-  animation: heartbeat 1.2s infinite;
+  font-size:65px;
+  animation:heartbeat 1.2s infinite;
 }
 
 @keyframes heartbeat {
-  50% { transform: scale(1.2); }
+  50% {transform:scale(1.2)}
 }
 
 .card {
-  background: #ffffffd9;
-  border: 2px solid #f3b2cc;
-  border-radius: 24px;
-  padding: 25px 20px;
-  max-width: 570px;
-  width: 100%;
-  margin: 18px auto;
-  box-shadow: 0 8px 25px #b65b7c33;
+  background:#ffffffd9;
+  border:2px solid #f3b2cc;
+  border-radius:24px;
+  padding:25px 20px;
+  max-width:570px;
+  width:100%;
+  margin:18px auto;
+  box-shadow:0 8px 25px #b65b7c33;
 }
 
 .envelope {
-  font-size: 85px;
-  cursor: pointer;
-  margin: 20px;
-  animation: float 2s infinite ease-in-out;
+  font-size:85px;
+  cursor:pointer;
+  margin:20px;
+  animation:float 2s infinite ease-in-out;
 }
 
 @keyframes float {
-  50% { transform: translateY(-9px); }
+  50% {transform:translateY(-9px)}
 }
 
 button {
-  background: linear-gradient(135deg, #d63375, #b83265);
-  color: white;
-  border: none;
-  padding: 14px 23px;
-  border-radius: 30px;
-  font-size: 16px;
-  margin: 10px 5px;
-  cursor: pointer;
-  box-shadow: 0 4px 12px #b8326544;
+  background:linear-gradient(135deg,#d63375,#b83265);
+  color:white;
+  border:none;
+  padding:14px 23px;
+  border-radius:30px;
+  font-size:16px;
+  margin:10px 5px;
+  cursor:pointer;
+  box-shadow:0 4px 12px #b8326544;
 }
 
-button:hover {
-  transform: scale(1.04);
-}
+button:hover {transform:scale(1.04)}
 
 .music-button {
-  background: #a52c61;
-  margin-top: 20px;
+  background:#a52c61;
+  margin-top:20px;
 }
 
 .photo {
-  width: 100%;
-  max-width: 430px;
-  background: white;
-  padding: 10px 10px 18px;
-  border-radius: 15px;
-  box-shadow: 0 7px 22px #b65b7c55;
-  transform: rotate(-1deg);
-  margin: 20px auto;
-}
-
-.photo img {
-  width: 100%;
-  height: 340px;
-  object-fit: cover;
-  border-radius: 9px;
-}
-
-.photo-caption {
-  font-size: 16px;
-  margin-top: 12px;
-}
-
-.small-heart {
-  color: #d63375;
-  font-size: 25px;
-  margin: 8px;
-}
-
-.final-message {
-  font-size: 20px;
-  color: #b83265;
-  font-weight: bold;
-}
-
-#loveLetter {
-  display: none;
-  animation: fadeIn 1s ease;
-}
-
-#letterButton {
-  background: #c02660;
-}
-
-.progress {
-  position: fixed;
-  top: 10px;
-  left: 0;
-  right: 0;
-  font-size: 12px;
-  color: #a52c61;
-  z-index: 10;
-}
-
-footer {
-  margin-top: 20px;
-  color: #9c4165;
-  font-size: 14px;
-}
-
-@media(max-width: 400px) {
-  h1 { font-size: 29px; }
-  .photo img { height: 260px; }
-  p { font-size: 16px; }
-} 
-  /* Birthday Gift Opening */
-.gift-box {
-  font-size: 115px;
-  cursor: pointer;
-  animation: giftFloat 2s infinite ease-in-out;
-  filter: drop-shadow(0 8px 12px #d6337555);
-}
-
-@keyframes giftFloat {
-  50% {
-    transform: translateY(-12px) rotate(4deg);
-  }
-}
-
-.gift-text {
-  color: #c02660;
-  font-size: 18px;
-  margin: 15px;
-}
-
-.gift-box.opening {
-  animation: giftOpen 0.8s ease forwards;
-}
-
-@keyframes giftOpen {
-  50% {
-    transform: scale(1.4) rotate(15deg);
-    opacity: 0.5;
-  }
-  100% {
-    transform: scale(0);
-    opacity: 0;
-  }
-}
-  /* Romantic Heart Photo Frames */
-.photo {
-  background: linear-gradient(145deg, #fff, #ffe6ef);
-  border: 3px solid #e8a0bd;
-  border-radius: 28px;
-  padding: 14px;
-  box-shadow: 0 8px 25px #d6337544;
-}
-
-.photo img {
-  width: 100%;
-  height: 340px;
-  object-fit: cover;
-  border-radius: 25px;
-  border: 3px solid #f3b2cc;
-}
-
-.photo-caption {
-  color: #b83265;
-  font-size: 17px;
-  font-style: italic;
-  padding: 10px;
-} 
-  .photo {
-  position: relative;
-  overflow: hidden;
-  animation: photoGlow 3s infinite alternate;
+  position:relative;
+  overflow:hidden;
+  width:100%;
+  max-width:430px;
+  background:linear-gradient(145deg,#fff,#ffe6ef);
+  border:3px solid #e8a0bd;
+  border-radius:28px;
+  padding:14px;
+  box-shadow:0 8px 25px #d6337544;
+  margin:20px auto;
+  animation:photoGlow 3s infinite alternate;
 }
 
 @keyframes photoGlow {
-  from {
-    box-shadow: 0 5px 18px #d6337533;
-  }
-  to {
-    box-shadow: 0 8px 30px #d6337580;
-  }
-} 
-  .memory-photo {
-  width: 100%;
-  max-width: 330px;
-  margin: 15px auto;
-  padding: 10px;
-  background: #fff;
-  border: 3px solid #f3b2cc;
-  border-radius: 22px;
-  box-shadow: 0 8px 22px #b65b7c55;
+  from {box-shadow:0 5px 18px #d6337533}
+  to {box-shadow:0 8px 30px #d6337580}
+}
+
+.photo img {
+  width:100%;
+  height:340px;
+  object-fit:cover;
+  border-radius:25px;
+  border:3px solid #f3b2cc;
+}
+
+.photo-caption {
+  color:#b83265;
+  font-size:17px;
+  font-style:italic;
+  padding:10px;
+}
+
+.memory-photo {
+  width:100%;
+  max-width:330px;
+  margin:15px auto;
+  padding:10px;
+  background:#fff;
+  border:3px solid #f3b2cc;
+  border-radius:22px;
+  box-shadow:0 8px 22px #b65b7c55;
 }
 
 .memory-photo img {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: 15px;
-  display: block;
+  width:100%;
+  height:300px;
+  object-fit:cover;
+  border-radius:15px;
+  display:block;
+}
+
+.small-heart {
+  color:#d63375;
+  font-size:25px;
+  margin:8px;
+}
+
+.final-message {
+  font-size:20px;
+  color:#b83265;
+  font-weight:bold;
+}
+
+#loveLetter {
+  display:none;
+  animation:fadeIn 1s ease;
+}
+
+#letterButton {background:#c02660}
+
+.progress {
+  position:fixed;
+  top:10px;
+  left:0;
+  right:0;
+  font-size:12px;
+  color:#a52c61;
+  z-index:10;
+  pointer-events:none;
+}
+
+footer {
+  margin-top:20px;
+  color:#9c4165;
+  font-size:14px;
+}
+
+.gift-box {
+  font-size:115px;
+  cursor:pointer;
+  animation:giftFloat 2s infinite ease-in-out;
+  filter:drop-shadow(0 8px 12px #d6337555);
+}
+
+@keyframes giftFloat {
+  50% {transform:translateY(-12px) rotate(4deg)}
+}
+
+.gift-text {
+  color:#c02660;
+  font-size:18px;
+  margin:15px;
+}
+
+.gift-box.opening {
+  animation:giftOpen .8s ease forwards;
+}
+
+@keyframes giftOpen {
+  50% {transform:scale(1.4) rotate(15deg);opacity:.5}
+  100% {transform:scale(0);opacity:0}
+}
+
+#page8 .card {
+  background:linear-gradient(135deg,#fff0f5,#fff8e7);
+  border:2px solid #e8c879;
+  border-radius:25px;
+  padding:30px 20px;
+  box-shadow:0 8px 30px rgba(180,100,130,.2);
+}
+
+#page8 h1 {
+  color:#b34b70;
+  text-shadow:1px 2px 5px #f5c6d6;
+}
+
+#page8 .final-message {
+  color:#b34b70;
+  font-weight:bold;
+  font-size:24px;
+}
+
+#loveLogin {
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:linear-gradient(135deg,#ffe1ec,#fff0f5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  font-family:Georgia,serif;
+}
+
+.login-card {
+  background:white;
+  padding:30px 22px;
+  border-radius:20px;
+  width:100%;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 5px 25px #d99aaa55;
+}
+
+.login-card input {
+  width:100%;
+  padding:13px;
+  margin:9px 0;
+  border:1px solid #e8b7c7;
+  border-radius:10px;
+}
+
+.login-card button {
+  width:100%;
+  padding:13px;
+  background:#d85b83;
+  border-radius:10px;
+  margin-top:12px;
+}
+
+#loginMessage {
+  color:#c0395b;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+
+#logoutBtn {
+  position:fixed;
+  top:15px;
+  right:15px;
+  z-index:9998;
+  background:#d85b83;
+  padding:10px 16px;
+  border-radius:20px;
+  display:none;
+}
+
+@media(max-width:400px) {
+  h1 {font-size:29px}
+  .photo img {height:260px}
+  p {font-size:16px}
 }
 </style>
 </head>
@@ -274,498 +302,327 @@ footer {
   <source src="Alfaaz_-_Official_Video____Original_Audio____Hamza_Malik_x_Zain_Zohaib(128k).mp3" type="audio/mpeg">
 </audio>
 
-<div class="progress" id="progress">A Little Love Story ❤️</div> 
-  <!-- GIFT OPENING SCREEN -->
+<div class="progress" id="progress">A Little Love Story ❤️</div>
+
+<!-- GIFT OPENING SCREEN -->
 <section class="page" id="giftPage">
-
   <div class="heart">❤️</div>
-
   <h1>A Special Gift For You!</h1>
-
   <div class="card">
     <h2>My Sweetheart, Laiba 💕</h2>
-
     <p>A little surprise, wrapped with all my love.</p>
-
-    <div class="gift-box" id="giftBox" onclick="openGift()">
-      🎁
-    </div>
-
+    <div class="gift-box" id="giftBox" onclick="openGift()">🎁</div>
     <p class="gift-text">Tap your gift to open it ❤️</p>
   </div>
-
 </section>
 
-<!-- PAGE 1: WELCOME -->
+<!-- PAGE 1 -->
 <section class="page active" id="page1">
-
   <div class="heart">❤️</div>
-
   <h1>Happy Birthday, My World!</h1>
-
   <div class="card">
     <h2>My Sweetheart 💕</h2>
-
-    <p>
-      Today is not just your birthday.
-      It is the day the world received someone
-      who makes my world more beautiful.
-    </p>
-
-    <p>
-      You are my favourite reason to smile
-      and my sweetest blessing.
-    </p>
-
+    <p>Today is not just your birthday. It is the day the world received someone who makes my world more beautiful.</p>
+    <p>You are my favourite reason to smile and my sweetest blessing.</p>
     <p class="final-message">My World, My Everything ❤️</p>
   </div>
-
   <p>A little surprise, made with all my love.</p>
-
-  <button class="music-button" onclick="toggleMusic()" id="musicBtn">
-    🎵 Play Our Song
-  </button>
-
-  <button onclick="nextPage()">
-    Open Your Surprise 💌
-  </button>
-
+  <button class="music-button" onclick="toggleMusic()" id="musicBtn">🎵 Play Our Song</button>
+  <button onclick="nextPage()">Open Your Surprise 💌</button>
 </section>
 
-<!-- PAGE 2: LOVE LETTER -->
+<!-- PAGE 2 -->
 <section class="page" id="page2">
-
   <h2>A Letter From My Heart 💌</h2>
-
   <div class="card">
-
     <div class="envelope" onclick="openLetter()">💌</div>
-
-    <button id="letterButton" onclick="openLetter()">
-      Open My Love Letter
-    </button>
-
+    <button id="letterButton" onclick="openLetter()">Open My Love Letter</button>
     <div id="loveLetter">
-
       <h2>To My Skoon ❤️</h2>
-
-      <p>
-        I don't know how to explain how special you are to me.
-        You came into my life and made ordinary moments
-        feel extraordinary.
-      </p>
-
-      <p>
-        Your smile is my favourite sight.
-        Your happiness means everything to me.
-        Even on difficult days, having you in my life
-        makes everything feel better.
-      </p>
-
-      <p>
-        I may not be perfect, but my love for you is real.
-        I want to keep making memories with you,
-        holding your hand and choosing you every day.
-      </p>
-
-      <p>
-        You are my peace, my happiness,
-        and the most beautiful part of my life.
-      </p>
-
-      <p class="final-message">
-        Forever yours,<br>
-        Your Ashan ❤️
-      </p>
-
+      <p>I don't know how to explain how special you are to me. You came into my life and made ordinary moments feel extraordinary.</p>
+      <p>Your smile is my favourite sight. Your happiness means everything to me. Even on difficult days, having you in my life makes everything feel better.</p>
+      <p>I may not be perfect, but my love for you is real. I want to keep making memories with you, holding your hand and choosing you every day.</p>
+      <p>You are my peace, my happiness, and the most beautiful part of my life.</p>
+      <p class="final-message">Forever yours,<br>Your Ashan ❤️</p>
     </div>
   </div>
-
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">Next Memory →</button>
   </div>
-
 </section>
 
-<!-- PAGE 3: MEMORY 1 -->
+<!-- PAGE 3 -->
 <section class="page" id="page3">
-
   <h2>Our Beautiful Memory 🌹</h2>
-
   <div class="photo">
     <img src="IMG_20250510_195616_185.jpg" alt="Our first memory">
     <p class="photo-caption">You are my today, my tomorrow, and my forever. 💍❤️</p>
   </div>
-
   <div class="card">
     <h2>My Princess 👑</h2>
-
-    <p>
-      Some moments become memories,
-      and some memories become a part of our hearts.
-      This picture will always remind me of us.
-    </p>
-
+    <p>Some moments become memories, and some memories become a part of our hearts. This picture will always remind me of us.</p>
     <div class="small-heart">♥</div>
   </div>
-
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">Next Memory →</button>
   </div>
-
 </section>
 
-<!-- PAGE 4: MEMORY 2 -->
+<!-- PAGE 4 -->
 <section class="page" id="page4">
-
   <h2>A Moment To Remember 💕</h2>
-
   <div class="photo">
     <img src="Snapchat-1629954542.jpg" alt="Our second memory">
-    <div class="photo-caption">
-  Every moment with you becomes my favourite memory. ❤️
-    </div>
-
+    <p class="photo-caption">Every moment with you becomes my favourite memory. ❤️</p>
+  </div>
   <div class="card">
     <h2>My Happiness 🌸</h2>
-
-    <p>
-      If I could choose one person to spend
-      a thousand lifetimes with,
-      I would choose you every single time.
-    </p>
-
+    <p>If I could choose one person to spend a thousand lifetimes with, I would choose you every single time.</p>
     <div class="small-heart">♥</div>
   </div>
-
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">Next Memory →</button>
   </div>
-
 </section>
 
-<!-- PAGE 5: MEMORY 3 -->
+<!-- PAGE 5 -->
 <section class="page" id="page5">
-
   <h2>Another Beautiful Memory 🌷</h2>
-
   <div class="photo">
     <img src="1708615287929.jpg" alt="Our third memory">
     <p class="photo-caption">My favourite place will always be beside you. ❤️ 🌹</p>
   </div>
-
   <div class="card">
     <h2>My Wifey 👰</h2>
-
-    <p>
-      I don't need a perfect world.
-      I just need you beside me,
-      and every little moment becomes beautiful.
-    </p>
-
+    <p>I don't need a perfect world. I just need you beside me, and every little moment becomes beautiful.</p>
     <div class="small-heart">♥</div>
   </div>
-
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">Next Memory →</button>
   </div>
-
 </section>
 
-<!-- PAGE 6: MEMORY 4 -->
+<!-- PAGE 6 -->
 <section class="page" id="page6">
-
   <h2>Our Forever Memories 💖</h2>
-
   <div class="photo">
-  <img src="Snapchat-1620013703.jpg" alt="Our fourth memory">
-  <p class="photo-caption">A thousand memories, and I still want a thousand more with you. 💕 💖</p>
+    <img src="Snapchat-1620013703.jpg" alt="Our fourth memory">
+    <p class="photo-caption">A thousand memories, and I still want a thousand more with you. 💕 💖</p>
   </div>
-
   <div class="card">
     <h2>My Jaan 🥰</h2>
-
-    <p>
-      Every picture has a story.
-      Every story has a feeling.
-      And every feeling reminds me how lucky I am
-      to have you in my life.
-    </p>
-
+    <p>Every picture has a story. Every story has a feeling. And every feeling reminds me how lucky I am to have you in my life.</p>
     <div class="small-heart">♥</div>
   </div>
-
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">Next Surprise →</button>
-  </div> 
-  <button onclick="showMemoryPage()">
-  Open Our Special Memories 💌
-  </button>
+  </div>
+  <button onclick="showMemoryPage()">Open Our Special Memories 💌</button>
+</section>
 
-</section> 
-  <!-- SPECIAL MEMORY ENVELOPES -->
+<!-- SPECIAL MEMORY ENVELOPES -->
 <section class="page" id="memoryPage">
   <div class="heart">❤️</div>
   <h1>Our Little Memories</h1>
   <p>Every little moment with you is precious, Laiba 💕</p>
 
   <div class="card">
+
     <div class="envelope" onclick="openMemory(1)">💌</div>
     <h2>Memory 1 – Our First Day</h2>
     <div id="memory1" style="display:none">
       <div class="memory-photo">
-  <img src="1708615287917.jpg" alt="Our First Day">
-</div>
+        <img src="1708615287917.jpg" alt="Our First Day">
+      </div>
+      <p>14 December 2023</p>
+      <p>The day our beautiful forever story began. Every moment since then has been special. ❤️</p>
+    </div>
 
-<p>14 December 2023</p>
-<p>The day our beautiful forever story began. Every moment since then has been special. ❤️</p>
- </div>
     <div class="envelope" onclick="openMemory(2)">💌</div>
-
-<h2>Memory 2 – Our Engagement</h2>
-
-<div id="memory2" style="display:none">
-
-  <div class="memory-photo">
-    <img src="IMG-20260111-WA0174.jpg" alt="Our Engagement">
-  </div>
-
-  <p>1 January 2025</p>
-  <p>The day our forever promise became even more special. 💍❤️</p>
-
-</div>
+    <h2>Memory 2 – Our Engagement</h2>
+    <div id="memory2" style="display:none">
+      <div class="memory-photo">
+        <img src="IMG-20260111-WA0174.jpg" alt="Our Engagement">
+      </div>
+      <p>1 January 2025</p>
+      <p>The day our forever promise became even more special. 💍❤️</p>
+    </div>
 
     <div class="envelope" onclick="openMemory(3)">💌</div>
-
-<h2>Memory 3 – Our Memory Day</h2>
-
-<div id="memory3" style="display:none">
-
-  <div class="memory-photo">
-    <img src="Snapchat-972617888.jpg" alt="Our Memory Day">
-  </div>
-
-  <p>Our Memory Day ❤️</p>
-  <p>Some days become memories that stay in our hearts forever. ❤️</p>
-
-</div>
+    <h2>Memory 3 – Our Memory Day</h2>
+    <div id="memory3" style="display:none">
+      <div class="memory-photo">
+        <img src="Snapchat-972617888.jpg" alt="Our Memory Day">
+      </div>
+      <p>Our Memory Day ❤️</p>
+      <p>Some days become memories that stay in our hearts forever. ❤️</p>
     </div>
-<div class="envelope" onclick="openMemory(4)">💌</div>
 
-<h2>Memory 4 – Your Birthday</h2>
-
-<div id="memory4" style="display:none">
-
-  <div class="memory-photo">
-    <img src="Snapchat-1644811708.jpg" alt="Laiba's Birthday">
-  </div>
-
-  <p>11 December ❤️</p>
-  <p>The day my favourite person came into this world. You are my happiness, my sweetheart. ❤️</p>
-
-</div>
+    <div class="envelope" onclick="openMemory(4)">💌</div>
+    <h2>Memory 4 – Your Birthday</h2>
+    <div id="memory4" style="display:none">
+      <div class="memory-photo">
+        <img src="Snapchat-1644811708.jpg" alt="Laiba's Birthday">
+      </div>
+      <p>11 December ❤️</p>
+      <p>The day my favourite person came into this world. You are my happiness, my sweetheart. ❤️</p>
+    </div>
 
     <div class="envelope" onclick="openMemory(5)">💌</div>
-
-<h2>Memory 5 – Our Beautiful Moments</h2>
-
-<div id="memory5" style="display:none">
-
-  <div class="memory-photo">
-    <img src="Snapchat-1239225537.jpg" alt="Our Beautiful Moments">
-  </div>
-
-  <p>Our Beautiful Moments ❤️</p>
-  <p>Every moment spent with you becomes a beautiful memory I want to keep forever. 💕</p>
-
-</div>
+    <h2>Memory 5 – Our Beautiful Moments</h2>
+    <div id="memory5" style="display:none">
+      <div class="memory-photo">
+        <img src="Snapchat-1239225537.jpg" alt="Our Beautiful Moments">
+      </div>
+      <p>Our Beautiful Moments ❤️</p>
+      <p>Every moment spent with you becomes a beautiful memory I want to keep forever. 💕</p>
+    </div>
 
     <div class="envelope" onclick="openMemory(6)">💌</div>
-
-<h2>Memory 6 – My Promise to You</h2>
-
-<div id="memory6" style="display:none">
-
-  <div class="memory-photo">
-    <img src="1708615287929.jpg" alt="My Promise">
-  </div>
-
-  <p>My Promise to You ❤️</p>
-  <p>I promise to stand beside you, respect you, support you and keep loving you through every season of life. ❤️</p>
-
-</div>
+    <h2>Memory 6 – My Promise to You</h2>
+    <div id="memory6" style="display:none">
+      <div class="memory-photo">
+        <img src="1708615287929.jpg" alt="My Promise">
+      </div>
+      <p>My Promise to You ❤️</p>
+      <p>I promise to stand beside you, respect you, support you and keep loving you through every season of life. ❤️</p>
+    </div>
 
     <div class="envelope" onclick="openMemory(7)">💌</div>
+    <h2>Memory 7 – Forever Us</h2>
+    <div id="memory7" style="display:none">
+      <div class="memory-photo">
+        <img src="Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg" alt="Forever Us">
+      </div>
+      <p>Forever Us ❤️</p>
+      <p>No matter where life takes us, my favourite place will always be beside you. Ashan ❤️ Laiba</p>
+    </div>
 
-<h2>Memory 7 – Forever Us</h2>
-
-<div id="memory7" style="display:none">
-
-  <div class="memory-photo">
-    <img src="Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg" alt="Forever Us">
   </div>
-
-  <p>Forever Us ❤️</p>
-  <p>No matter where life takes us, my favourite place will always be beside you. Ashan ❤️ Laiba</p>
-
-</div>
 
   <button onclick="showPage(7)">Continue Our Story ❤️</button>
 </section>
 
-<!-- PAGE 7: PROMISE -->
+<!-- PAGE 7 -->
 <section class="page" id="page7">
-
   <div class="heart">💍</div>
-
   <h2>A Little Promise, My Love</h2>
-
   <div class="card">
-
     <h2>My Forever Love ♾️</h2>
-
-    <p>
-      I promise to keep choosing you.
-      I promise to respect you, support you
-      and stand beside you through every season of life.
-    </p>
-
-    <p>
-      I promise to celebrate your happiness,
-      hold your hand in difficult times
-      and never stop making efforts for our love.
-    </p>
-
-    <p>
-      I don't promise a perfect life,
-      but I promise that you will never have
-      to face life's moments alone.
-    </p>
-
-    <p class="final-message">
-      My today, my tomorrow, my forever. ❤️
-    </p>
-
+    <p>I promise to keep choosing you. I promise to respect you, support you and stand beside you through every season of life.</p>
+    <p>I promise to celebrate your happiness, hold your hand in difficult times and never stop making efforts for our love.</p>
+    <p>I don't promise a perfect life, but I promise that you will never have to face life's moments alone.</p>
+    <p class="final-message">My today, my tomorrow, my forever. ❤️</p>
   </div>
-
   <p>With all my love, Your Ashan ❤️</p>
-
   <div>
     <button onclick="previousPage()">← Back</button>
     <button onclick="nextPage()">One Last Surprise 💝</button>
   </div>
-
 </section>
 
-
-<!-- PAGE 8: FINAL BIRTHDAY -->
+<!-- PAGE 8 -->
 <section class="page" id="page8">
-
   <div class="heart">🎂❤️</div>
-
   <h1>Happy Birthday, My Everything! ❤️</h1>
-
   <div class="card">
-
     <h2>To My Forever Love 💕</h2>
-
-    <p>
-      May your life always be filled with happiness,
-      beautiful moments, endless smiles
-      and all the love your heart deserves. ❤️
-    </p>
-
-    <p>
-      Thank you for being my favourite person,
-      my happiness and my sweetest blessing.
-    </p>
-
-    <p>
-      You are my dream, my peace,
-      my beautiful today and my forever tomorrow.
-    </p>
-
-    <p class="final-message">
-      I Love You, My Wifey! ❤️
-    </p>
-
-    <div style="font-size:38px; margin:20px;">
-      💗 🌹 💗
-    </div>
-
-    <h1 style="font-size:32px;">
-      Ashan ❤️ Laiba
-    </h1>
-
+    <p>May your life always be filled with happiness, beautiful moments, endless smiles and all the love your heart deserves. ❤️</p>
+    <p>Thank you for being my favourite person, my happiness and my sweetest blessing.</p>
+    <p>You are my dream, my peace, my beautiful today and my forever tomorrow.</p>
+    <p class="final-message">I Love You, My Wifey! ❤️</p>
+    <div style="font-size:38px;margin:20px">💗 🌹 💗</div>
+    <h1 style="font-size:32px">Ashan ❤️ Laiba</h1>
     <p>Two hearts, one beautiful story. ♾️</p>
-
-    <p class="final-message">
-      Forever and Always ❤️
-    </p>
-
-    <div style="font-size:45px; margin:20px;">
-      💍 💖 🌹
-    </div> 
-    <button onclick="nextPage()">
-  Open Our Photo Gallery ❤️
-    </button>
-
-    <button onclick="restartStory()">
-      Watch Our Story Again ↻
-    </button>
-
+    <p class="final-message">Forever and Always ❤️</p>
+    <div style="font-size:45px;margin:20px">💍 💖 🌹</div>
+    <button onclick="nextPage()">Open Our Photo Gallery ❤️</button>
+    <button onclick="restartStory()">Watch Our Story Again ↻</button>
   </div>
+</section>
 
-</section> 
-  <section class="page" id="page9">
+<!-- PAGE 9 -->
+<section class="page" id="page9">
   <div class="card">
     <h1>Our Photo Gallery ❤️</h1>
     <p>Every picture holds a beautiful memory with you. 💕</p>
-
-    <div id="newGalleryPhotos"></div> 
-    <button onclick="showPage(10)">
-  Open Our Beautiful Moments 💌❤️
-    </button>
-
-    <button onclick="showPage(8)">
-      Back to Birthday Surprise ❤️
-    </button>
+    <div id="newGalleryPhotos"></div>
+    <button onclick="showPage(10)">Open Our Beautiful Moments 💌❤️</button>
+    <button onclick="showPage(8)">Back to Birthday Surprise ❤️</button>
   </div>
-  </section>
-  <section class="page" id="page10">
+</section>
+
+<!-- PAGE 10 -->
+<section class="page" id="page10">
   <div class="card">
     <h1>Our Beautiful Moments ❤️</h1>
     <p>Every picture is another reason to love you. 💕</p>
-
     <div id="specialMemoryCards"></div>
     <div id="newMemoryPreview"></div>
-
     <h2>A Little Message For You ❤️</h2>
     <p>You are my favourite memory, my present and my forever. 🌹</p>
-
-    <button onclick="showPage(9)">
-      Back to Our Photo Gallery ❤️
-    </button>
+    <button onclick="showPage(9)">Back to Our Photo Gallery ❤️</button>
   </div>
-  </section>
+</section>
+
+<!-- LOGOUT BUTTON -->
+<button onclick="logoutUser()" id="logoutBtn">Logout ❤️</button>
+
+<!-- LOGIN SCREEN -->
+<div id="loveLogin">
+  <div class="login-card">
+    <h2>❤️ Ashan & Laiba ❤️</h2>
+    <p>Welcome to Our Memories</p>
+    <form id="loginForm">
+      <input type="email" id="loginEmail" placeholder="Your Email" required>
+      <input type="password" id="loginPassword" placeholder="Your Password" required>
+      <button type="submit" id="loginButton">Login ❤️</button>
+    </form>
+    <p id="loginMessage" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
+
+const SUPABASE_URL =
+  "https://vgrmhylvxspugrkbwoma.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_zMsDeHNpQrn1jt5TXngktQ_RYupCuJX";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+/* =====================================
+   STORY NAVIGATION
+===================================== */
+
 let currentPage = 1;
 const totalPages = 10;
 
 function showPage(number) {
+  const target = document.getElementById("page" + number);
+
+  if (!target) return;
 
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
-  document.getElementById("page" + number).classList.add("active");
-
+  target.classList.add("active");
   currentPage = number;
 
   document.getElementById("progress").textContent =
@@ -778,396 +635,165 @@ function nextPage() {
   if (currentPage < totalPages) {
     showPage(currentPage + 1);
   }
-} 
-  
+}
+
 function previousPage() {
   if (currentPage > 1) {
     showPage(currentPage - 1);
   }
 }
 
-function openLetter() {
-  document.getElementById("loveLetter").style.display = "block";
-  document.getElementById("letterButton").style.display = "none";
-} 
-  function openMemory(number) {
-  const memory = document.getElementById("memory" + number);
-  if (memory.style.display === "none") {
-    memory.style.display = "block";
-  } else {
-    memory.style.display = "none";
-  }
-  }
-  function showMemoryPage() {
+function restartStory() {
+  showPage(1);
+}
+
+function showMemoryPage() {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
 
   document.getElementById("memoryPage").classList.add("active");
-  document.getElementById("progress").textContent = "Our Special Memories ❤️";
+  document.getElementById("progress").textContent =
+    "Our Special Memories ❤️";
+
   window.scrollTo(0, 0);
-  }
-
-function toggleMusic() {
-
-  const music = document.getElementById("bgMusic");
-  const button = document.getElementById("musicBtn");
-
-  if (music.paused) {
-
-    music.play().then(() => {
-      button.textContent = "⏸ Pause Our Song";
-    }).catch(() => {
-      button.textContent = "🎵 Tap to Play Again";
-    });
-
-  } else {
-
-    music.pause();
-    button.textContent = "🎵 Play Our Song";
-
-  }
 }
 
-function restartStory() {
-  showPage(1);
-}
-  function showGiftScreen() {
+/* =====================================
+   GIFT AND LETTER
+===================================== */
+
+function showGiftScreen() {
   document.querySelectorAll(".page").forEach(page => {
     page.classList.remove("active");
   });
+
   document.getElementById("giftPage").classList.add("active");
-  document.getElementById("progress").textContent = "A Special Gift For You ❤️";
+  document.getElementById("progress").textContent =
+    "A Special Gift For You ❤️";
+
   window.scrollTo(0, 0);
 }
 
 function openGift() {
   const gift = document.getElementById("giftBox");
+
   gift.classList.add("opening");
+
   setTimeout(() => {
     showPage(1);
   }, 800);
 }
 
-showGiftScreen();
-</script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-const SUPABASE_URL = "https://vgrmhylvxspugrkbwoma.supabase.co";
-
-const SUPABASE_KEY = "sb_publishable_zMsDeHNpQrn1jt5TXngktQ_RYupCuJX";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script>
-<style>
-#loveLogin {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  background: linear-gradient(135deg, #ffe1ec, #fff0f5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  font-family: Georgia, serif;
-}
-.login-card {
-  background: white;
-  padding: 30px 22px;
-  border-radius: 20px;
-  width: 100%;
-  max-width: 360px;
-  text-align: center;
-  box-shadow: 0 5px 25px #d99aaa55;
-}
-.login-card input {
-  width: 100%;
-  padding: 13px;
-  margin: 9px 0;
-  border: 1px solid #e8b7c7;
-  border-radius: 10px;
-  box-sizing: border-box;
-}
-.login-card button {
-  width: 100%;
-  padding: 13px;
-  background: #d85b83;
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  margin-top: 12px;
-  font-size: 16px;
-}
-#loginMessage {
-  color: #c0395b;
-  font-size: 14px;
-}
-  #page8 .card {
-  background: linear-gradient(135deg, #fff0f5, #fff8e7);
-  border: 2px solid #e8c879;
-  border-radius: 25px;
-  padding: 30px 20px;
-  box-shadow: 0 8px 30px rgba(180, 100, 130, 0.2);
+function openLetter() {
+  document.getElementById("loveLetter").style.display = "block";
+  document.getElementById("letterButton").style.display = "none";
 }
 
-#page8 h1 {
-  color: #b34b70;
-  text-shadow: 1px 2px 5px #f5c6d6;
+function openMemory(number) {
+  const memory = document.getElementById("memory" + number);
+
+  if (!memory) return;
+
+  memory.style.display =
+    memory.style.display === "none" ? "block" : "none";
 }
 
-#page8 .final-message {
-  color: #b34b70;
-  font-weight: bold;
-  font-size: 24px;
+/* =====================================
+   MUSIC
+===================================== */
+
+function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  const button = document.getElementById("musicBtn");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "⏸ Pause Our Song";
+    }).catch(error => {
+      console.error("Music error:", error);
+      button.textContent = "🎵 Tap to Play Again";
+    });
+  } else {
+    music.pause();
+    button.textContent = "🎵 Play Our Song";
+  }
 }
-</style>
 
-<div id="loveLogin">
-  <div class="login-card">
-    <h2>❤️ Ashan & Laiba ❤️</h2>
-    <p>Welcome to Our Memories</p>
-
-    <form id="loginForm">
-      <input
-        type="email"
-        id="loginEmail"
-        placeholder="Your Email"
-        required
-      >
-
-      <input
-        type="password"
-        id="loginPassword"
-        placeholder="Your Password"
-        required
-      >
-
-      <button type="submit">Login ❤️</button>
-    </form>
-
-    <p id="loginMessage"></p>
-  </div>
-</div>
-
-<script>
-
+/* =====================================
+   LOGIN
+===================================== */
 
 const loginForm = document.getElementById("loginForm");
 const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
+const loveLogin = document.getElementById("loveLogin");
+const logoutButton = document.getElementById("logoutBtn");
+
+let photosLoaded = false;
 
 async function checkLogin() {
   try {
-    const { data, error } = await supabaseClient.auth.getSession();
+    loginMessage.textContent = "Checking login...";
 
-    if (error) {
-      loginMessage.textContent = error.message;
-      return;
-    }
+    const { data, error } =
+      await supabaseClient.auth.getSession();
+
+    if (error) throw error;
 
     if (data.session) {
-      document.getElementById("loveLogin").style.display = "none";
+      loveLogin.style.display = "none";
+      logoutButton.style.display = "block";
+
+      showGiftScreen();
+
       await loadPrivatePhotos();
+    } else {
+      loveLogin.style.display = "flex";
+      logoutButton.style.display = "none";
+      loginMessage.textContent = "";
     }
+
   } catch (err) {
-    loginMessage.textContent = "Error: " + err.message;
+        console.error("Login check error:", err);
+    loginMessage.textContent =
+      "Login error: " + err.message;
   }
 }
 
-loginForm.addEventListener("submit", async function(e) {
-  e.preventDefault();
-  loginMessage.textContent = "Please wait...";
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
-
-  try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      loginMessage.textContent = "Login failed: " + error.message;
-      return;
-    }
-
-    document.getElementById("loveLogin").style.display = "none";
-    loginMessage.textContent = "Login successful ❤️";
-
-    await loadPrivatePhotos();
-
-  } catch (err) {
-    loginMessage.textContent = "Error: " + err.message;
-  }
-});
-
-async function loadPrivatePhotos() {
-  const photos = [
-    "IMG_20250510_195616_185.jpg",
-    "Snapchat-1629954542.jpg",
-    "1708615287929.jpg",
-    "Snapchat-1620013703.jpg",
-    "1708615287917.jpg",
-    "IMG-20260111-WA0174.jpg",
-    "Snapchat-972617888.jpg",
-    "Snapchat-1644811708.jpg",
-    "Snapchat-1239225537.jpg",
-    "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg"
-  ];
-
-  try {
-    for (const filename of photos) {
-      const { data, error } = await supabaseClient
-        .storage.from("our-memories")
-        .createSignedUrl(filename, 3600);
-
-      if (error) {
-        console.error("Photo error:", filename, error);
-        continue;
-      }
-
-      document.querySelectorAll("img").forEach(img => {
-        if (img.getAttribute("src") === filename) {
-          img.src = data.signedUrl;
-        }
-      });
-    }
-
-    const { data: files, error: listError } = await supabaseClient
-      .storage.from("our-memories")
-      .list("new-memories", { limit: 100 });
-
-    if (listError) {
-      console.error("Gallery error:", listError);
-      const gallery = document.getElementById("newGalleryPhotos");
-      if (gallery) {
-        gallery.textContent = "Photos could not be loaded. Check storage permissions.";
-      }
-      return;
-    }
-
-    const captions = [
-      "Every moment with you becomes my favourite memory. ❤️",
-      "Your smile makes every picture beautiful. 💕",
-      "I wish I could relive this moment with you. 🌹",
-      "My favourite place will always be beside you. ❤️",
-      "Another memory, another reason to love you. 💖",
-      "With you, ordinary moments become magical. ✨"
-    ];
-
-    const newPhotos = (files || []).filter(file =>
-      file.name && /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-    );
-
-    window.newMemoryItems = [];
-
-    const gallery = document.getElementById("newGalleryPhotos");
-    const cards = document.getElementById("specialMemoryCards");
-
-    if (gallery) gallery.innerHTML = "";
-    if (cards) cards.innerHTML = "";
-
-    for (let i = 0; i < Math.min(newPhotos.length, 20); i++) {
-      const filename = newPhotos[i].name;
-
-      const { data, error } = await supabaseClient
-        .storage.from("our-memories")
-        .createSignedUrl("new-memories/" + filename, 3600);
-
-      if (error) {
-        console.error("New photo error:", filename, error);
-        continue;
-      }
-
-      const caption = captions[i % captions.length];
-      const memoryIndex = window.newMemoryItems.length;
-
-      window.newMemoryItems.push({
-        image: data.signedUrl,
-        message: caption
-      });
-
-      if (gallery) {
-        const photo = document.createElement("div");
-        photo.className = "photo";
-
-        const img = document.createElement("img");
-        img.src = data.signedUrl;
-        img.alt = "Our new memory";
-
-        const text = document.createElement("p");
-        text.className = "photo-caption";
-        text.textContent = caption;
-
-        photo.appendChild(img);
-        photo.appendChild(text);
-        gallery.appendChild(photo);
-      }
-
-      if (cards) {
-        const envelope = document.createElement("button");
-        envelope.textContent = "💌 Open Memory " + (memoryIndex + 1);
-
-        envelope.style.cssText =
-          "background:#f8d5e3;color:#9b4568;padding:15px;margin:8px;border:0;border-radius:15px;font-size:16px;";
-
-        envelope.onclick = () => showNewMemory(memoryIndex);
-        cards.appendChild(envelope);
-      }
-    }
-
-    if (gallery && newPhotos.length === 0) {
-      gallery.textContent = "Our new memories will appear here. ❤️";
-    }
-
-    if (gallery) {
-      const special = document.createElement("p");
-      special.className = "final-message";
-      special.textContent =
-        "Every picture is a little piece of our forever. Ashan ❤️ Laiba";
-      gallery.appendChild(special);
-    }
-
-    console.log("New memories loaded:", window.newMemoryItems.length);
-
-  } catch (err) {
-    console.error("Gallery loading error:", err);
-    loginMessage.textContent = "Gallery error: " + err.message;
-  }
-}
+/* =====================================
+   NEW MEMORY PREVIEW
+===================================== */
 
 function showNewMemory(index) {
   const memory = window.newMemoryItems[index];
+
   if (!memory) return;
 
   const preview = document.getElementById("newMemoryPreview");
 
   preview.style.cssText = `
-    position: fixed;
-    inset: 0;
-    z-index: 100000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(80, 20, 45, 0.75);
-    overflow-y: auto;
+    position:fixed;
+    inset:0;
+    z-index:100000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(80,20,45,.75);
+    overflow-y:auto;
   `;
 
   const card = document.createElement("div");
 
   card.style.cssText = `
-    background: #fff0f5;
-    border: 3px solid #e8a1bb;
-    border-radius: 25px;
-    padding: 20px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
+    background:#fff0f5;
+    border:3px solid #e8a1bb;
+    border-radius:25px;
+    padding:20px;
+    width:100%;
+    max-width:400px;
+    text-align:center;
   `;
 
   card.onclick = e => e.stopPropagation();
@@ -1177,6 +803,7 @@ function showNewMemory(index) {
 
   const img = document.createElement("img");
   img.src = memory.image;
+  img.alt = "Our special memory";
   img.style.cssText = "width:100%;border-radius:18px;";
 
   const message = document.createElement("p");
@@ -1202,289 +829,32 @@ function closeNewMemory() {
   preview.style.display = "none";
 }
 
-checkLogin();
+/* =====================================
+   LOGOUT
+===================================== */
 
+async function logoutUser() {
+  logoutButton.disabled = true;
 
-async function loadPrivatePhotos() {
-  const photos = [
-    "IMG_20250510_195616_185.jpg",
-    "Snapchat-1629954542.jpg",
-    "1708615287929.jpg",
-    "Snapchat-1620013703.jpg",
-    "1708615287917.jpg",
-    "IMG-20260111-WA0174.jpg",
-    "Snapchat-972617888.jpg",
-    "Snapchat-1644811708.jpg",
-    "Snapchat-1239225537.jpg",
-    "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg"
-  ];
+  try {
+    const { error } = await supabaseClient.auth.signOut();
 
-  // Load original photos from bucket root
-  for (const filename of photos) {
-    const { data, error } = await supabaseClient
-      .storage
-      .from("our-memories")
-      .createSignedUrl(filename, 3600);
+    if (error) throw error;
 
-    if (error) {
-      console.error("Photo loading error:", filename, error);
-      continue;
-    }
+    photosLoaded = false;
+    window.location.reload();
 
-    document.querySelectorAll("img").forEach(img => {
-      if (img.getAttribute("src") === filename) {
-        img.src = data.signedUrl;
-      }
-    });
+  } catch (err) {
+    console.error("Logout error:", err);
+    alert("Logout failed: " + err.message);
+    logoutButton.disabled = false;
   }
-
-  // Load new photos from private folder
-  const { data: files, error: listError } =
-    await supabaseClient
-      .storage
-      .from("our-memories")
-      .list("new-memories", { limit: 100 });
-
-  if (listError) {
-    console.error("Gallery listing error:", listError);
-    return;
-  }
-
-  const captions = [
-    "Every moment with you becomes my favourite memory. ❤️",
-    "Your smile makes every picture beautiful. 💕",
-    "I wish I could relive this moment with you. 🌹",
-    "My favourite place will always be beside you. ❤️",
-    "Another memory, another reason to love you. 💖",
-    "With you, ordinary moments become magical. ✨"
-  ];
-
-  const newPhotos = (files || []).filter(file =>
-    file.name &&
-    /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-  );
-
-  window.newMemoryItems = [];
-
-  const cards = document.getElementById("specialMemoryCards");
-
-  if (cards) {
-    cards.innerHTML = "";
-  }
-
-  for (let i = 0; i < Math.min(newPhotos.length, 20); i++) {
-    const filename = newPhotos[i].name;
-
-    const { data, error } = await supabaseClient
-      .storage
-      .from("our-memories")
-      .createSignedUrl("new-memories/" + filename, 3600);
-
-    if (error) {
-      console.error("New photo error:", filename, error);
-      continue;
-    }
-
-    const memoryIndex = window.newMemoryItems.length;
-
-    window.newMemoryItems.push({
-      image: data.signedUrl,
-      message: captions[i % captions.length]
-    });
-
-    const envelope = document.createElement("button");
-
-    envelope.textContent =
-      "💌 Open Memory " + (memoryIndex + 1);
-
-    envelope.style.cssText =
-      "background:#f8d5e3;color:#9b4568;padding:15px;margin:8px;border:0;border-radius:15px;font-size:16px;";
-
-    envelope.onclick = () => showNewMemory(memoryIndex);
-
-    if (cards) {
-      cards.appendChild(envelope);
-    }
-  }
-
-  console.log("New memories loaded:", window.newMemoryItems.length);
 }
 
+/* =====================================
+   FLOATING HEARTS
+===================================== */
 
-    document.querySelectorAll("img").forEach(img => {
-      if (img.getAttribute("src") === filename) {
-        img.src = data.signedUrl;
-      }
-    });
-  }
-
-  // Load newly uploaded photos for Page 9
-  const gallery = document.getElementById("newGalleryPhotos");
-
-  if (!gallery) return;
-
-  gallery.innerHTML = "";
-
-  const { data: files, error: listError } =
-  await supabaseClient
-    .storage
-    .from("our-memories")
-    .list("new-memories", { limit: 100 });
-
-  if (listError) {
-    console.error("Gallery listing error:", listError);
-    gallery.textContent = "New photos could not be loaded. Please check storage permissions.";
-    return;
-  }
-
-  const oldPhotos = new Set(photos);
-  console.log("ALL STORAGE FILES:", files);
-console.log("OLD PHOTOS:", photos);
-
-  const newPhotos = (files || []).filter(file =>
-    file.name &&
-    !oldPhotos.has(file.name) &&
-    /\.(jpg|jpeg|png|webp|gif)$/i.test(file.name)
-  );
-
-  const captions = [
-    "Every moment with you becomes my favourite memory. ❤️",
-    "Your smile makes every picture beautiful. 💕",
-    "I wish I could relive this moment with you. 🌹",
-    "My favourite place will always be beside you. ❤️",
-    "Another memory, another reason to love you. 💖",
-    "With you, ordinary moments become magical. ✨"
-  ];
-window.newMemoryItems = [];
-  for (let i = 0; i < Math.min(newPhotos.length, 20); i++) {
-    const filename = newPhotos[i].name;
-
-    const { data, error } = await supabaseClient
-      .storage
-      .from("our-memories")
-      .createSignedUrl(filename, 3600);
-
-    if (error) {
-      console.error("New photo error:", filename, error);
-      continue;
-    }
-
-    const photo = document.createElement("div");
-    photo.className = "photo";
-
-    const img = document.createElement("img");
-    img.src = data.signedUrl;
-    img.alt = "Our new memory";
-
-    const caption = document.createElement("p");
-    caption.className = "photo-caption";
-    caption.textContent = captions[i % captions.length];
-
-    photo.appendChild(img);
-    photo.appendChild(caption);
-   const memoryIndex = window.newMemoryItems.length;
-
-window.newMemoryItems.push({
-  image: data.signedUrl,
-  message: captions[i % captions.length]
-});
-
-const envelope = document.createElement("button");
-envelope.textContent = "💌 Open Memory " + (memoryIndex + 1);
-
-envelope.style.cssText =
-  "background:#f8d5e3;color:#9b4568;padding:15px;margin:8px;border:0;border-radius:15px;font-size:16px;";
-
-envelope.onclick = () => showNewMemory(memoryIndex);
-
-const cards = document.getElementById("specialMemoryCards");
-
-if (cards) {
-  cards.appendChild(envelope);
-}
-  
-
-  if (newPhotos.length === 0) {
-    gallery.textContent = "Our new memories will appear here. ❤️";
-  }
-
-  const special = document.createElement("p");
-  special.className = "final-message";
-  special.textContent =
-    "Every picture is a little piece of our forever. Ashan ❤️ Laiba";
-
-  gallery.appendChild(special);
-}
-
-function showNewMemory(index) {
-  const memory = window.newMemoryItems[index];
-
-  if (!memory) return;
-
-  const preview = document.getElementById("newMemoryPreview");
-
-  preview.style.cssText = `
-    position: fixed;
-    inset: 0;
-    z-index: 100000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(80, 20, 45, 0.75);
-    overflow-y: auto;
-  `;
-
-  preview.innerHTML = `
-    <div onclick="event.stopPropagation()"
-      style="
-        background:#fff0f5;
-        border:3px solid #e8a1bb;
-        border-radius:25px;
-        padding:20px;
-        width:100%;
-        max-width:400px;
-        text-align:center;
-        box-shadow:0 10px 40px #0005;
-      ">
-
-      <h2 style="color:#b52d68;">
-        A Special Memory ❤️
-      </h2>
-
-      <img src="${memory.image}"
-        style="width:100%;border-radius:18px;">
-
-      <p style="color:#91415e;font-size:20px;">
-        ${memory.message}
-      </p>
-
-      <button onclick="closeNewMemory()">
-        Close Memory ❤️
-      </button>
-
-    </div>
-  `;
-
-  preview.onclick = closeNewMemory;
-}
-
-function closeNewMemory() {
-  const preview = document.getElementById("newMemoryPreview");
-
-  preview.innerHTML = "";
-  preview.style.display = "none";
-  }
-       
-checkLogin();
-</script> 
-  <button onclick="logoutUser()" id="logoutBtn"
-style="position:fixed;top:15px;right:15px;z-index:9999;
-background:#d85b83;color:white;border:0;padding:10px 16px;
-border-radius:20px;">
-Logout ❤️
-</button>
-<script>
 function createFloatingHearts() {
   const symbols = ["❤️", "💕", "🌹", "💖", "🌸"];
 
@@ -1496,7 +866,7 @@ function createFloatingHearts() {
     heart.style.left = Math.random() * 100 + "vw";
     heart.style.bottom = "-30px";
     heart.style.fontSize = "22px";
-    heart.style.zIndex = "9998";
+    heart.style.zIndex = "9997";
     heart.style.pointerEvents = "none";
     heart.style.transition = "transform 7s linear, opacity 7s";
 
@@ -1511,18 +881,15 @@ function createFloatingHearts() {
   }, 1200);
 }
 
-createFloatingHearts();
-</script>
-<script>
-async function logoutUser() {
-  const { error } = await supabaseClient.auth.signOut();
+/* =====================================
+   START WEBSITE
+===================================== */
 
-  if (error) {
-    alert("Logout failed. Please try again.");
-  } else {
-    location.reload();
-  }
-}
+showGiftScreen();
+createFloatingHearts();
+checkLogin();
+
 </script>
 </body>
 </html>
+    

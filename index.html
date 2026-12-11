@@ -732,17 +732,58 @@ const logoutButton = document.getElementById("logoutBtn");
 
 let photosLoaded = false;
   
+
 async function loadPrivatePhotos() {
   if (photosLoaded) return;
 
   const gallery = document.getElementById("newGalleryPhotos");
 
-  if (!gallery) {
-    console.error("Gallery container not found");
-    return;
-  }
+  if (!gallery) return;
 
   gallery.innerHTML = "<p>Loading our memories... ❤️</p>";
+
+  const messages = [
+    "Every picture with you is a beautiful chapter of my life. ❤️",
+    "Your smile is my favourite view. 🌹",
+    "I wish I could relive this moment a thousand times. 💕",
+    "With you, every ordinary day becomes special. ✨",
+    "You are the sweetest part of my story. ❤️",
+    "My heart feels at home whenever I am with you. 🏡",
+    "One picture, countless beautiful feelings. 💗",
+    "I never get tired of making memories with you. 🥰",
+    "You make my world more beautiful. 🌸",
+    "My favourite memories always have you in them. ❤️",
+    "If I could choose again, I would still choose you. 💍",
+    "Every moment beside you is a blessing. 🤍",
+    "Your happiness means everything to me. 💖",
+    "I found my forever in you. ♾️",
+    "You are my favourite hello and hardest goodbye. 💌",
+    "Life is more beautiful when we are together. 🌷",
+    "I want a lifetime full of moments like this. ❤️",
+    "You are my today and all my tomorrows. 💕",
+    "Some memories never fade, especially with you. ✨",
+    "My favourite person, my favourite feeling. 🥹",
+    "Every little moment with you means so much. 💗",
+    "You make my heart smile without even trying. 😊",
+    "I am grateful for every memory we share. 🌹",
+    "Our story is my favourite love story. ❤️",
+    "No matter where life takes us, I want you beside me. 💍",
+    "You are the reason behind so many of my smiles. 💞",
+    "I would choose these moments with you again and again. 🥰",
+    "My world feels complete with you in it. 🌎",
+    "A beautiful memory with my beautiful person. ❤️",
+    "Forever is not long enough with you. ♾️",
+    "Every day with you is another reason to be thankful. 🤍",
+    "You will always have a special place in my heart. 💖",
+    "I don't need perfect moments, just moments with you. 🌸",
+    "Our little memories mean the whole world to me. 💕",
+    "You are my favourite part of every day. ❤️",
+    "I hope we keep creating memories forever. 🌹",
+    "One love, two hearts, countless memories. 💗",
+    "No photo can capture how much you mean to me. 🥹",
+    "You are my sweetest dream come true. 💍",
+    "Ashan ❤️ Laiba — our story, our forever. ♾️"
+  ];
 
   try {
     const { data: files, error } =
@@ -767,7 +808,9 @@ async function loadPrivatePhotos() {
       return;
     }
 
-    for (const photo of photos) {
+    for (let i = 0; i < photos.length; i++) {
+      const photo = photos[i];
+
       const { data, error } =
         await supabaseClient.storage
           .from("our-memories")
@@ -778,6 +821,17 @@ async function loadPrivatePhotos() {
         continue;
       }
 
+      const card = document.createElement("div");
+
+      card.style.cssText = `
+        max-width:340px;
+        margin:25px auto;
+        padding:15px;
+        background:#fff0f5;
+        border-radius:20px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.12);
+      `;
+
       const img = document.createElement("img");
       img.src = data.signedUrl;
       img.alt = "Our beautiful memory";
@@ -785,15 +839,28 @@ async function loadPrivatePhotos() {
 
       img.style.cssText = `
         width:100%;
-        max-width:320px;
         height:auto;
         display:block;
-        margin:15px auto;
-        border-radius:18px;
-        object-fit:cover;
+        border-radius:15px;
       `;
 
-      gallery.appendChild(img);
+      const message = document.createElement("p");
+      message.textContent =
+        messages[i] ||
+        `Memory ${i + 1}: Another beautiful chapter of our forever story. ❤️`;
+
+      message.style.cssText = `
+        margin:15px 5px 5px;
+        color:#a83260;
+        font-size:17px;
+        line-height:1.7;
+        text-align:center;
+        font-style:italic;
+      `;
+
+      card.appendChild(img);
+      card.appendChild(message);
+      gallery.appendChild(card);
     }
 
     photosLoaded = gallery.children.length > 0;
@@ -802,8 +869,9 @@ async function loadPrivatePhotos() {
     console.error("Photo loading error:", err);
     gallery.innerHTML =
       "<p>Unable to load photos: " + err.message + "</p>";
-  } 
+  }
 }
+
 
 async function checkLogin() {
   try {

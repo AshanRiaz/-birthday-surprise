@@ -737,7 +737,7 @@ async function loadPrivatePhotos() {
   if (photosLoaded) return;
 
   const gallery = document.getElementById("newGalleryPhotos");
-
+await loadEnvelopePhotos();
   if (!gallery) return;
 
   gallery.innerHTML = "<p>Loading our memories... ❤️</p>";
@@ -872,6 +872,43 @@ async function loadPrivatePhotos() {
   }
 }
 
+async function loadEnvelopePhotos() {
+  const envelopePhotos = [
+    "1708615287917.jpg",
+    "IMG-20260111-WA0174.jpg",
+    "Snapchat-972617888.jpg",
+    "Snapchat-1644811708.jpg",
+    "Snapchat-1239225537.jpg",
+    "1708615287929.jpg",
+    "Screenshot_2026-02-16-01-05-06-32_99c04817c0de5652397fc8b56c3b3817.jpg"
+  ];
+
+  for (let i = 0; i < envelopePhotos.length; i++) {
+    const image = document.querySelector(
+      `#memory${i + 1} .memory-photo img`
+    );
+
+    if (!image) continue;
+
+    try {
+      const { data, error } =
+        await supabaseClient.storage
+          .from("our-memories")
+          .createSignedUrl(envelopePhotos[i], 3600);
+
+      if (error) throw error;
+
+      image.src = data.signedUrl;
+
+    } catch (err) {
+      console.error(
+        "Envelope photo " + (i + 1) + " error:",
+        err
+      );
+    }
+  }
+}
+  
 
 async function checkLogin() {
   try {

@@ -762,6 +762,43 @@ async function checkLogin() {
 }
 
 /* =====================================
+   LOGIN FORM SUBMIT
+===================================== */
+
+loginForm.addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  loginButton.disabled = true;
+  loginMessage.textContent = "Please wait...";
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email: email,
+        password: password
+      });
+
+    if (error) throw error;
+
+    loginMessage.textContent = "Login successful ❤️";
+    loveLogin.style.display = "none";
+    logoutButton.style.display = "block";
+
+    showGiftScreen();
+    await loadPrivatePhotos();
+
+  } catch (err) {
+    console.error("Login error:", err);
+    loginMessage.textContent = err.message;
+  } finally {
+    loginButton.disabled = false;
+  }
+});
+  
+/* =====================================
    NEW MEMORY PREVIEW
 ===================================== */
 
